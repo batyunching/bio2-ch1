@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>下冊第1章 新生命的誕生｜手工育苗村</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://batyunching.github.io/bio/js/account.js" data-chapter="b2ch1" data-prefix="b2ch1."></script>
+</head>
+<body data-page="home" data-root="./">
+<main class="wrap">
+
+  <div class="cover mt">
+    <div class="paper tape tilt-l">
+      <div class="sub">SEEDLING VILLAGE ・ 下冊 CHAPTER 1</div>
+      <h1>新生命的誕生</h1>
+      <p style="font:700 1.1rem/1.4 var(--title);color:var(--clay-d);margin:0 0 .6em">手工育苗村</p>
+      <div id="story"></div>
+      <div class="story-scene" id="scene"></div>
+    </div>
+    <div class="paper tilt-r">
+      <h3 style="margin-bottom:.3em">🎬 怎麼使用這個網站</h3>
+      <div class="video-box" id="videoBox"></div>
+      <h3 class="mt" style="margin-bottom:0">🎒 我的手作包</h3>
+      <div class="bag">
+        <div class="it"><b id="bagLv">1</b>手作等級</div>
+        <div class="it"><b id="bagTask">0</b>完成任務 / <span id="bagTaskN">22</span></div>
+        <div class="it"><b id="bagBadge">0</b>黏土徽章 / <span id="bagBadgeN"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <h2 class="mt" style="margin-top:30px">🗺 育苗村地圖　<span class="dim" style="font:500 .9rem var(--read)">每個地點都可以直接點進去，順序自己決定！</span></h2>
+  <div class="town" id="town">
+    <div id="mapBg"></div>
+    <div class="spots" id="spots"></div>
+  </div>
+  <div class="legend"><span>★＝任務全部完成</span><span>數字＝已完成任務 / 全部任務</span><span>灰色＝製作中</span></div>
+
+  <div class="grid2 mt" style="margin-top:26px">
+    <div class="paper">
+      <h3>🧭 建議路線（可以不照著走）</h3>
+      <ul class="route" id="route"></ul>
+      <p class="dim" style="font-size:.85rem;margin-top:10px">實驗 1-1、1-2、1-3 上課前後到「自然觀察工作台」練習，效果最好。</p>
+    </div>
+    <div class="paper">
+      <h3>🏅 徽章牆</h3>
+      <div class="badges" id="badgeWall"></div>
+    </div>
+  </div>
+</main>
+
+<script src="js/clay.js"></script>
+<script src="js/clay-b1.js"></script>
+<script src="js/common.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $ = B1.$;
+  CLAY.ensureDefs();
+
+  var SPOTS = [
+    { href:'unit1-1.html',  icon:'workshop',   name:'剪紙分身工坊', sub:'1-1 細胞的分裂', unit:'1-1',  x:13, y:25, c:'unit-1' },
+    { href:'unit1-2.html',  icon:'greenhouse', name:'多肉盆栽溫室', sub:'1-2 無性生殖',   unit:'1-2',  x:37, y:21, c:'unit-2' },
+    { href:'unit1-3a.html', icon:'nursery',    name:'毛氈育嬰屋',   sub:'1-3 有性生殖：動物與人類', unit:'1-3a', x:62, y:24, c:'unit-3' },
+    { href:'unit1-3b.html', icon:'orchard',    name:'花花果園',     sub:'1-3 有性生殖：開花植物', unit:'1-3b', x:87, y:25, c:'unit-4' },
+    { href:'analysis.html', icon:'sewing',     name:'修補小舖',     sub:'迷思分析', x:11, y:57 },
+    { href:'lab.html',      icon:'lab',        name:'自然觀察工作台', sub:'實驗 1-1、1-2、1-3', x:37, y:53 },
+    { href:'quiz.html',     icon:'yarn',       name:'毛線球挑戰塔', sub:'練習題・錯題本', x:63, y:53 },
+    { href:'games/index.html', icon:'park',    name:'遊樂園',       sub:'5 款遊戲', x:88, y:57, c:'unit-5' },
+    { href:'explore.html',  icon:'scroll',     name:'生命旅程卷軸', sub:'科學漫遊', x:33, y:85 },
+    { href:'mindmap.html',  icon:'notebook',   name:'剪貼筆記本',   sub:'全章心智圖', x:63, y:85 }
+  ];
+
+  $('mapBg').innerHTML = CLAY.villageMap();
+  $('scene').innerHTML =
+    '<figure>' + CLAY.svg('kalanchoe', 170, { label:'葉緣長出小苗的落地生根' }) + '落地生根的葉子</figure>' +
+    CLAY.svg('pao', 84, { cls:'blink hop' }) +
+    '<figure>' + CLAY.svg('hatch', 150, { label:'破殼而出的小雞' }) + '剛孵出的小雞</figure>';
+
+  function paint(){
+    $('spots').innerHTML = SPOTS.map(function(s){
+      var ready = B1.isReady(s.href), pg = '';
+      if(s.unit){ var p = B1.progress.unit(s.unit); pg = '<span class="pg">' + p.done + ' / ' + p.total + '</span>'; s.done = p.total > 0 && p.done === p.total; }
+      return '<a class="spot ' + (s.c || '') + (s.done ? ' done' : '') + '" href="' + s.href + '" data-ready="' + (ready ? 1 : 0) + '" style="left:' + s.x + '%;top:' + s.y + '%' + (ready ? '' : ';filter:grayscale(.85);opacity:.7') + '">' +
+        '<span class="ic">' + CLAY.svg(s.icon, 120, { cls:ready ? 'wobble' : '' }) + '</span>' +
+        '<span class="lb">' + s.name + '<small>' + s.sub + '</small></span>' + pg + '</a>';
+    }).join('');
+    $('spots').querySelectorAll('.spot').forEach(function(a){
+      a.addEventListener('click', function(e){ if(a.getAttribute('data-ready') !== '1'){ e.preventDefault(); B1.sound.play('ng'); B1.toast('這個地點還在製作中，先去其他已開放的地點看看吧！'); } });
+    });
+    var t = B1.progress.total();
+    $('bagLv').textContent = B1.maker.lv(); $('bagTask').textContent = t.done; $('bagTaskN').textContent = t.total;
+    $('bagBadgeN').textContent = B1.BADGE_LIST.length;
+    $('bagBadge').textContent = B1.BADGE_LIST.filter(function(b){ return B1.badges.has(b.id); }).length;
+    $('badgeWall').innerHTML = B1.BADGE_LIST.map(function(b){ var on = B1.badges.has(b.id); return '<div class="bd' + (on ? '' : ' off') + '" title="' + b.how + '">' + CLAY.svg('badge', 60, { color:b.color, text:b.text }) + b.name + '</div>'; }).join('');
+  }
+  paint();
+  if(window.BIO_ACCOUNT && BIO_ACCOUNT.ready) BIO_ACCOUNT.ready.then(function(){ setTimeout(paint, 300); }, function(){});
+
+  /* 教學影片：在 js/common.js 的 VIDEO_ID 填入 YouTube 影片 ID 就會出現 */
+  $('videoBox').innerHTML = B1.VIDEO_ID
+    ? '<iframe src="https://www.youtube-nocookie.com/embed/' + B1.VIDEO_ID + '?rel=0" title="下冊第1章網站使用教學" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>'
+    : '<div class="ph">' + CLAY.svg('pogi', 70, { cls:'blink hop' }) + '<span>教學影片準備中<br><small>完成後會放在這裡</small></span></div>';
+
+  $('route').innerHTML = ['1-1 剪紙分身工坊', '1-2 多肉盆栽溫室', '實驗 1-1', '1-3 花花果園', '實驗 1-2', '1-3 毛氈育嬰屋', '實驗 1-3', '挑戰塔'].map(function(t, i, a){ return '<li>' + t + '</li>' + (i < a.length - 1 ? '<li class="sep">→</li>' : ''); }).join('');
+
+  /* 生活情境小劇場：兩種新生命 */
+  B1.talk($('story'), [
+    { who:'小泡泡', t:'歡迎來到<b>手工育苗村</b>！今天村子裡誕生了兩個新生命：窗臺上<b>落地生根</b>的葉子邊緣冒出一排小苗，雞舍裡的蛋也<b>孵出了小雞</b>。' },
+    { who:'波吉博士', t:'問你一個問題——這兩個新生命「誕生的方式」一樣嗎？', choice:[
+      { t:'一樣', say:[{ who:'波吉博士', t:'其實不一樣喔！小苗是從葉子直接長出來的，<b>不需要精子和卵結合</b>；小雞卻是由<b>受精卵</b>發育而來。' }] },
+      { t:'不一樣', say:[{ who:'小泡泡', mood:'wow', t:'沒錯！小苗是從葉子直接長出來的，<b>不需要精子和卵結合</b>；小雞卻是由<b>受精卵</b>發育而來。' }] }
+    ] },
+    { who:'波吉博士', t:'前一種叫<b>無性生殖</b>，到「多肉盆栽溫室」探索；後一種叫<b>有性生殖</b>，到「毛氈育嬰屋」和「花花果園」探索。' },
+    { who:'小泡泡', t:'不過，不管哪一種，新生命都要靠<b>細胞分裂</b>才能長大。建議先去「剪紙分身工坊」看看細胞怎麼變出分身！' }
+  ]);
+})();
+</script>
+</body>
+</html>

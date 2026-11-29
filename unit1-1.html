@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1-1 細胞的分裂｜剪紙分身工坊｜下冊第1章 新生命的誕生</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://batyunching.github.io/bio/js/account.js" data-chapter="b2ch1" data-prefix="b2ch1."></script>
+</head>
+<body data-page="1-1" data-root="./">
+<main class="wrap unit-1">
+  <div class="paper tape mt">
+    <div class="unit-hero">
+      <div id="heroIc"></div>
+      <div>
+        <span class="code">1-1　剪紙分身工坊｜課本 p.10–14</span>
+        <h1>細胞的分裂</h1>
+        <div id="intro"></div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;font-weight:700"><span>任務進度</span><span data-unit-progress-text>0 / 6</span></div>
+        <div class="meter" data-unit-progress="1-1"><i style="width:0"></i></div>
+        <div data-unit-badge style="display:flex;align-items:center;gap:8px;margin-top:8px"></div>
+        <div class="btns mt"><a class="btn ghost small" href="#finale">✂ 直接收工挑戰</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 任務 1 -->
+  <section class="quest" id="1-1-c1" data-id="1-1-c1">
+    <div class="q-head"><span class="no">任務 1</span><h2>生物為什麼要生殖</h2><span class="q-state"></span></div>
+    <div class="q-body">
+      <p>每一個生物個體的壽命都有限，終究會死亡。生物藉由<b>生殖</b>產生<b>新的個體</b>，物種才能一代一代延續下去。</p>
+      <p>生殖可以分成兩大類：不需要精子和卵結合的<b>無性生殖</b>，以及需要精子和卵結合（受精）的<b>有性生殖</b>。不論哪一種，新生命都要靠<b>細胞分裂</b>才能誕生與長大。</p>
+      <div class="keybox">🧶 「生長」「修補」和「生殖」常被搞混。先點一張卡片，再點它屬於的籃子：<b>有沒有產生新的個體</b>？</div>
+      <div id="reproBox"></div>
+    </div>
+    <div class="q-foot"><button class="btn got"></button></div>
+  </section>
+
+  <!-- 任務 2 -->
+  <section class="quest" id="1-1-c2" data-id="1-1-c2">
+    <div class="q-head"><span class="no">任務 2</span><h2>細胞核裡的染色體</h2><span class="q-state"></span></div>
+    <div class="q-body">
+      <div class="grid2" style="align-items:center">
+        <div>
+          <p>細胞核裡有<b>染色體</b>，主要由<b>DNA</b>（遺傳物質）和蛋白質組成。染色體平常<b>細長</b>、不容易看見；細胞分裂時會變得<b>粗短</b>，用顯微鏡比較容易觀察。</p>
+          <p>體細胞中的染色體<b>兩兩成對</b>，同一種生物的染色體數目固定，例如人有 <b>46 條（23 對）</b>、狗有 78 條、果蠅有 8 條。染色體數目多寡和生物是否高等<b>沒有關係</b>。</p>
+        </div>
+        <div class="zoomrow" id="zoomRow"></div>
+      </div>
+      <div class="keybox">🧶 ① 由大到小排好：細胞、細胞核、染色體、DNA（拖曳、點兩下交換，或按 ▲▼）。</div>
+      <ul class="sortlist" id="zoomList"></ul>
+      <div class="btns"><button class="btn small" id="zoomCheck">檢查順序</button><span class="fb" id="zoomFb" aria-live="polite"></span></div>
+      <div class="keybox mt">🧶 ② <b>幫染色體找另一半</b>：這是一個有 6 條染色體的細胞。長度、花紋相同的兩條是一對，依序點兩條配成對。</div>
+      <div class="chips" id="pairPool" style="gap:12px"></div>
+      <div class="fb" id="pairFb" aria-live="polite"></div>
+    </div>
+    <div class="q-foot"><button class="btn got"></button></div>
+  </section>
+
+  <!-- 任務 3 -->
+  <section class="quest" id="1-1-c3" data-id="1-1-c3">
+    <div class="q-head"><span class="no">任務 3</span><h2>細胞分裂的過程</h2><span class="q-state"></span></div>
+    <div class="q-body">
+      <p>細胞分裂前，染色體會先<b>複製</b>成相同的兩份；接著排列在細胞中央，複製的兩份<b>分開</b>、平均移向兩端；最後細胞質分成兩半，形成<b>兩個子細胞</b>。所以子細胞和原來的細胞，<b>染色體數目相同</b>。</p>
+      <div class="keybox">🧶 <b>定格翻頁機</b>：按「下一格」一格一格看，或按「定格播放」。同一種顏色深淺的兩條是一對染色體。</div>
+      <div class="cellstage" id="mitoStage"></div>
+      <div class="cap" id="mitoCap" aria-live="polite"></div>
+      <div class="frames" id="mitoFrames"></div>
+      <div class="qbox mt">
+        <p style="margin-top:0"><b>想一想：</b>原本的細胞有 4 條染色體，分裂後每個子細胞有幾條？</p>
+        <div class="numpick" id="mitoQ1"></div>
+        <p><b>再挑戰：</b>人的皮膚細胞有 46 條染色體，分裂後每個子細胞有幾條？</p>
+        <div class="numpick" id="mitoQ2"></div>
+        <div class="fb" id="mitoFb" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="q-foot"><button class="btn got"></button></div>
+  </section>
+
+  <!-- 任務 4 -->
+  <section class="quest" id="1-1-c4" data-id="1-1-c4">
+    <div class="q-head"><span class="no">任務 4</span><h2>細胞分裂的意義</h2><span class="q-state"></span></div>
+    <div class="q-body">
+      <p><b>單細胞生物</b>（例如草履蟲、細菌）一個細胞就是一個個體，細胞分裂就是<b>產生新個體</b>。<b>多細胞生物</b>靠細胞分裂使細胞數目增加，讓身體<b>生長</b>、<b>修補</b>受傷的部位，受精卵也是靠細胞分裂發育成新個體。</p>
+      <div class="keybox">🧶 ① <b>分身倍增器</b>：拉動拉桿，看 1 個受精卵分裂幾次會變成多少個細胞。</div>
+      <div class="paper" style="background:#FBF4E4;box-shadow:inset 0 0 0 2px #EADBC0">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <label for="nSlider"><b>分裂次數</b></label>
+          <input type="range" id="nSlider" min="0" max="10" step="1" value="0" style="flex:1;min-width:200px;accent-color:var(--u1d)">
+          <b id="nVal" style="min-width:9em">0 次 → 1 個細胞</b>
+        </div>
+        <div id="dotBox" style="margin-top:10px"></div>
+      </div>
+      <div class="keybox mt">🧶 ② 這些細胞分裂各是為了什麼？先點卡片，再點籃子。</div>
+      <div id="meanBox"></div>
+    </div>
+    <div class="q-foot"><button class="btn got"></button></div>
+  </section>
+
+  <!-- 任務 5 -->
+  <section class="quest" id="1-1-c5" data-id="1-1-c5">
+    <div class="q-head"><span class="no">任務 5</span><h2>減數分裂與生殖細胞</h2><span class="q-state"></span></div>
+    <div class="q-body">
+      <p>精子和卵稱為<b>生殖細胞</b>，是經由<b>減數分裂</b>產生的。減數分裂時染色體複製一次，細胞連續分裂兩次，<b>成對的染色體分開</b>，最後形成 4 個子細胞，每個只有每一對中的一條，染色體數目是體細胞的<b>一半</b>。</p>
+      <div class="keybox">🧶 <b>減數分裂翻頁機</b>：注意第 3 格，成對的染色體被分到不同的細胞了。</div>
+      <div class="cellstage" id="meioStage"></div>
+      <div class="cap" id="meioCap" aria-live="polite"></div>
+      <div class="frames" id="meioFrames"></div>
+      <div class="qbox mt">
+        <p style="margin-top:0"><b>算算看：</b>點選每一種生物的生殖細胞有幾條染色體。</p>
+        <table class="tbl" id="gameteTbl"><thead><tr><th>生物</th><th>體細胞</th><th>生殖細胞（精子或卵）</th></tr></thead><tbody></tbody></table>
+        <div class="fb" id="gameteFb" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="q-foot"><button class="btn got"></button></div>
+  </section>
+
+  <!-- 任務 6 -->
+  <section class="quest" id="1-1-c6" data-id="1-1-c6">
+    <div class="q-head"><span class="no">任務 6</span><h2>兩種分裂大比較</h2><span class="q-state"></span></div>
+    <div class="q-body">
+      <table class="tbl">
+        <thead><tr><th></th><th>細胞分裂</th><th>減數分裂</th></tr></thead>
+        <tbody>
+          <tr><td><b>染色體複製</b></td><td>1 次</td><td>1 次</td></tr>
+          <tr><td><b>細胞分裂</b></td><td>1 次</td><td>連續 2 次</td></tr>
+          <tr><td><b>形成子細胞</b></td><td>2 個</td><td>4 個</td></tr>
+          <tr><td><b>子細胞的染色體數目</b></td><td>與原細胞<b>相同</b>，成對</td><td>原細胞的<b>一半</b>，不成對</td></tr>
+          <tr><td><b>產生的細胞</b></td><td>體細胞</td><td>生殖細胞（精子、卵）</td></tr>
+        </tbody>
+      </table>
+      <div class="keybox">🧶 ① 每句話說的是哪一種分裂？先點卡片，再點籃子。</div>
+      <div id="cmpBox"></div>
+      <div class="keybox mt">🧶 ② <b>受精算式</b>：精子和卵結合成受精卵，受精卵有幾條染色體？</div>
+      <div class="eq">
+        <div class="cellchip">精子<b>23</b></div><span>＋</span><div class="cellchip">卵<b>23</b></div><span>＝</span><div class="cellchip">受精卵<b id="zyN">？</b></div>
+      </div>
+      <div class="numpick mt" id="zyQ" style="justify-content:center"></div>
+      <div class="fb" id="zyFb" aria-live="polite" style="text-align:center"></div>
+    </div>
+    <div class="q-foot"><button class="btn got"></button></div>
+  </section>
+
+  <section class="paper mt tape" id="finale" style="margin-top:34px">
+    <div class="boss-bar">
+      <div id="finIc"></div>
+      <div style="flex:1">
+        <h2 style="margin:0">收工挑戰｜剪紙分身工坊</h2>
+        <p style="margin:.2em 0">5 題裡答對 4 題就完成作品，得到「剪刀徽章」。有 3 顆毛線球，代表可以錯 3 次；用完也能馬上再做，不影響成績。</p>
+      </div>
+      <button class="btn" id="finBtn">✂ 開始收工挑戰</button>
+    </div>
+  </section>
+
+  <section class="paper mt" style="margin-top:28px">
+    <h2>📌 隨課重點</h2>
+    <ol style="margin:0;padding-left:1.4em">
+      <li>生物藉由生殖產生新個體，使物種延續；生殖分為無性生殖與有性生殖。</li>
+      <li>染色體位在細胞核中，由 DNA 與蛋白質組成；體細胞中的染色體成對存在，人有 46 條（23 對）。</li>
+      <li>細胞分裂：染色體複製 1 次、細胞分裂 1 次，形成 2 個子細胞，染色體數目與原細胞相同。</li>
+      <li>細胞分裂的意義：單細胞生物產生新個體；多細胞生物生長、修補，受精卵發育成個體。</li>
+      <li>減數分裂：染色體複製 1 次、細胞連續分裂 2 次，形成 4 個生殖細胞，染色體數目減半且不成對。</li>
+      <li>精子（23 條）＋卵（23 條）→ 受精卵（46 條），使每一代的染色體數目維持相同。</li>
+    </ol>
+    <div class="btns mt"><button class="btn ghost small" onclick="window.print()">🖨 列印重點</button><a class="btn ghost small" href="index.html">回育苗村地圖</a></div>
+  </section>
+</main>
+
+<script src="js/clay.js"></script>
+<script src="js/clay-b1.js"></script>
+<script src="js/common.js"></script>
+<script src="data/selfcheck.js"></script>
+<script src="data/myths.js"></script>
+<script src="js/unit.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $ = B1.$;
+  CLAY.ensureDefs();
+  $('heroIc').innerHTML = CLAY.svg('workshop', 150, { cls:'wobble' });
+  $('finIc').innerHTML = CLAY.svg('scissors', 90, { cls:'wobble' });
+  UNIT.finaleFor('1-1', $('finBtn'));
+  B1.talk($('intro'), [
+    { who:'小泡泡', t:'你是由<b>一個受精卵</b>變成的，現在身上卻有數十兆個細胞！細胞是怎麼「變出分身」的？' },
+    { who:'波吉博士', t:'這間工坊會用剪紙一格一格拍給你看。完成 6 個任務，再挑戰收工，就能拿到<b>剪刀徽章</b>。' }
+  ]);
+
+  /* 回答數字的小按鈕組 */
+  function numPick(el, nums, ans, onAnswer){
+    el.innerHTML = nums.map(function(n){ return '<button type="button" data-n="' + n + '">' + n + '</button>'; }).join('');
+    el.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){
+        var ok = Number(b.getAttribute('data-n')) === ans;
+        el.querySelectorAll('button').forEach(function(x){ x.classList.remove('ok', 'ng'); });
+        b.classList.add(ok ? 'ok' : 'ng'); B1.sound.play(ok ? 'ok' : 'ng');
+        onAnswer(ok, Number(b.getAttribute('data-n')));
+      });
+    });
+  }
+
+  /* ---------- 任務 1：是不是生殖 ---------- */
+  UNIT.classify($('reproBox'), [
+    { t:'🐔 母雞的蛋孵出小雞', bin:'yes' }, { t:'🦠 草履蟲由一個變成兩個', bin:'yes' },
+    { t:'🌿 落地生根葉緣長出新植株', bin:'yes' }, { t:'🐶 母狗生下三隻小狗', bin:'yes' },
+    { t:'🌱 小樹苗長高', bin:'no' }, { t:'🩹 手上的傷口癒合', bin:'no' },
+    { t:'💇 頭髮變長', bin:'no' }, { t:'🐸 蝌蚪長出後腳', bin:'no' }
+  ], [
+    { id:'yes', name:'生殖：產生新個體' }, { id:'no', name:'不是生殖：生長或修補' }
+  ], function(miss){
+    B1.rewardOnce('repro-1-1', 3, '生殖分類完成'); B1.record('1-1-c1', miss === 0, miss ? 'M1' : '', 'repro-sort', 'page');
+  }, { hint:function(){ return '問自己：有沒有多出一個「新的個體」？'; } });
+
+  /* ---------- 剪紙染色體繪圖 ---------- */
+  var COL = { A1:'#F29A4A', A2:'#E86A5C', B1:'#5AB4E5', B2:'#2F86B8' };
+  function bar(cx, y, len, col){ return '<rect x="' + (cx - 4.5) + '" y="' + (y - len / 2) + '" width="9" height="' + len + '" rx="4.5" fill="' + col + '" filter="url(#cl-tex)"/>'; }
+  function chrom(x, y, len, key, dbl, rot){
+    var col = COL[key], g = dbl ? bar(x - 5, y, len, col) + bar(x + 5, y, len, col) + '<circle cx="' + x + '" cy="' + y + '" r="4.5" fill="' + col + '" stroke="#4A3426" stroke-opacity=".35"/>' : bar(x, y, len, col);
+    return '<g transform="rotate(' + (rot || 0) + ' ' + x + ' ' + y + ')">' + g + '</g>';
+  }
+  function cell(cx, cy, rx, ry, nucleus){
+    var r = Math.min(rx, ry) * .62;
+    return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="#FFF4D6" stroke="#E8A33A" stroke-width="4" filter="url(#cl-tex)"/>' +
+      (nucleus ? '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#F3E9FB" stroke="#A07CD6" stroke-width="2.5" stroke-dasharray="6 5"/>' : '');
+  }
+  var OFF = [[-22, -20, 46, 'A1', -15], [22, -16, 46, 'A2', 12], [-14, 26, 28, 'B1', 20], [16, 28, 28, 'B2', -10]];
+  function set4(cx, cy, dbl, sc){ sc = sc || 1; return OFF.map(function(o){ return chrom(cx + o[0] * sc, cy + o[1] * sc, o[2] * sc, o[3], dbl, o[4]); }).join(''); }
+  function line(){ return '<line x1="240" y1="28" x2="240" y2="212" stroke="#8A6E58" stroke-width="2" stroke-dasharray="6 6"/>'; }
+  function arrow(x, y, dir){ return '<path d="M' + x + ' ' + y + ' h' + (dir * 28) + ' m' + (-dir * 9) + ' -7 l' + (dir * 9) + ' 7 l' + (-dir * 9) + ' 7" stroke="#8A6E58" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'; }
+  var YS = [62, 112, 154, 186], KEYS = ['A1', 'A2', 'B1', 'B2'], LENS = [46, 46, 28, 28];
+  function column(x, dbl){ return KEYS.map(function(k, i){ return chrom(x, YS[i], LENS[i], k, dbl, 0); }).join(''); }
+
+  var MITO = [
+    { t:'① 原本的細胞', s:'細胞核裡有 4 條染色體（2 對）', d:function(){ return cell(240, 120, 120, 95, true) + set4(240, 122, false); } },
+    { t:'② 染色體複製', s:'每條染色體複製成相同的兩份，連在一起', d:function(){ return cell(240, 120, 120, 95, true) + set4(240, 122, true); } },
+    { t:'③ 排列在中央', s:'複製好的染色體排列在細胞中央', d:function(){ return cell(240, 120, 120, 95, false) + line() + column(240, true); } },
+    { t:'④ 分開移向兩端', s:'連在一起的兩份分開，平均移向細胞兩端', d:function(){ return cell(240, 120, 160, 88, false) + column(165, false) + column(315, false) + arrow(130, 120, -1) + arrow(350, 120, 1); } },
+    { t:'⑤ 細胞質分成兩半', s:'細胞從中間凹陷，分成兩半', d:function(){ return cell(160, 120, 96, 84, false) + cell(320, 120, 96, 84, false) + column(150, false) + column(330, false); } },
+    { t:'⑥ 兩個子細胞', s:'每個子細胞都有 4 條染色體，和原本的細胞相同', d:function(){ return cell(122, 120, 104, 88, true) + set4(122, 122, false, .95) + cell(358, 120, 104, 88, true) + set4(358, 122, false, .95); } }
+  ];
+  function four(cx, a, b){ return cell(cx, 120, 52, 64, true) + chrom(cx - 9, 112, 30, a, false, -8) + chrom(cx + 11, 128, 18, b, false, 14); }
+  var MEIO = [
+    { t:'① 原本的細胞', s:'要產生精子或卵的細胞，有 4 條染色體（2 對）', d:MITO[0].d },
+    { t:'② 染色體複製一次', s:'每條染色體複製成相同的兩份', d:MITO[1].d },
+    { t:'③ 成對的染色體配對', s:'同一對的兩條靠在一起，排在細胞中央', d:function(){ return cell(240, 120, 120, 95, false) + chrom(222, 82, 46, 'A1', true, 0) + chrom(258, 82, 46, 'A2', true, 0) + chrom(222, 158, 28, 'B1', true, 0) + chrom(258, 158, 28, 'B2', true, 0) + '<rect x="204" y="52" width="72" height="60" rx="12" fill="none" stroke="#8A6E58" stroke-width="2" stroke-dasharray="5 5"/><rect x="204" y="136" width="72" height="44" rx="12" fill="none" stroke="#8A6E58" stroke-width="2" stroke-dasharray="5 5"/>'; } },
+    { t:'④ 第一次分裂', s:'成對的染色體分開，各進入一個細胞（數目減半了！）', d:function(){ return cell(122, 120, 104, 88, false) + chrom(122, 96, 46, 'A1', true, 0) + chrom(122, 158, 28, 'B1', true, 0) + cell(358, 120, 104, 88, false) + chrom(358, 96, 46, 'A2', true, 0) + chrom(358, 158, 28, 'B2', true, 0); } },
+    { t:'⑤ 第二次分裂', s:'複製的兩份再分開：共 4 個生殖細胞，各有 2 條染色體，不成對', d:function(){ return four(64, 'A1', 'B1') + four(180, 'A1', 'B1') + four(300, 'A2', 'B2') + four(416, 'A2', 'B2'); } }
+  ];
+
+  function flipbook(stageEl, capEl, framesEl, frames, concept, rewardKey){
+    var cur = 0, timer = null, seen = {};
+    framesEl.innerHTML = '<button type="button" data-a="prev" aria-label="上一格">◀</button>' +
+      frames.map(function(f, i){ return '<button type="button" data-i="' + i + '" aria-label="第 ' + (i + 1) + ' 格：' + f.t + '">' + (i + 1) + '</button>'; }).join('') +
+      '<button type="button" data-a="next" aria-label="下一格">▶</button><button type="button" data-a="play" style="padding:0 14px">🎬 定格播放</button>';
+    function show(i){
+      cur = Math.max(0, Math.min(frames.length - 1, i)); seen[cur] = 1;
+      stageEl.innerHTML = '<svg viewBox="0 0 480 240" role="img" aria-label="' + frames[cur].t + '：' + frames[cur].s + '">' + frames[cur].d() + '</svg>';
+      capEl.innerHTML = frames[cur].t + '<small>' + frames[cur].s + '</small>';
+      framesEl.querySelectorAll('[data-i]').forEach(function(b){ b.setAttribute('aria-pressed', Number(b.getAttribute('data-i')) === cur); });
+      B1.sound.play('paper');
+      if(Object.keys(seen).length === frames.length && rewardKey){ if(B1.rewardOnce(rewardKey, 2, '翻頁機看完了')) B1.record(concept, true, '', rewardKey, 'page'); }
+    }
+    function stop(){ clearInterval(timer); timer = null; framesEl.querySelector('[data-a="play"]').textContent = '🎬 定格播放'; }
+    framesEl.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      var a = b.getAttribute('data-a');
+      if(a === 'play'){
+        if(timer){ stop(); return; }
+        b.textContent = '⏸ 暫停'; show(0);
+        timer = setInterval(function(){ if(cur >= frames.length - 1){ stop(); return; } show(cur + 1); }, 1100);
+        return;
+      }
+      stop();
+      if(a === 'prev') show(cur - 1); else if(a === 'next') show(cur + 1); else show(Number(b.getAttribute('data-i')));
+    });
+    show(0);
+  }
+  flipbook($('mitoStage'), $('mitoCap'), $('mitoFrames'), MITO, '1-1-c3', 'mito-flip');
+  flipbook($('meioStage'), $('meioCap'), $('meioFrames'), MEIO, '1-1-c5', 'meio-flip');
+
+  /* ---------- 任務 2：由大到小、找另一半 ---------- */
+  var ZOOM = ['細胞', '細胞核', '染色體', 'DNA'];
+  $('zoomRow').innerHTML =
+    '<div class="zc"><svg viewBox="0 0 100 80">' + '<ellipse cx="50" cy="40" rx="44" ry="34" fill="#FFF4D6" stroke="#E8A33A" stroke-width="3"/><circle cx="56" cy="40" r="15" fill="#F3E9FB" stroke="#A07CD6" stroke-width="2" stroke-dasharray="4 3"/></svg>細胞</div>' +
+    '<div class="zc"><svg viewBox="0 0 100 80"><circle cx="50" cy="40" r="34" fill="#F3E9FB" stroke="#A07CD6" stroke-width="3" stroke-dasharray="6 4"/><path d="M30 30 q10 10 20 0 t20 6 M34 50 q8 -8 16 2 t18 -4" stroke="#E86A5C" stroke-width="3" fill="none"/></svg>細胞核</div>' +
+    '<div class="zc"><svg viewBox="0 0 100 80">' + bar(44, 40, 56, '#E86A5C') + bar(56, 40, 56, '#E86A5C') + '<circle cx="50" cy="40" r="5" fill="#E86A5C"/></svg>染色體</div>' +
+    '<div class="zc"><svg viewBox="0 0 100 80"><path d="M20 10 C50 25 50 55 80 70 M80 10 C50 25 50 55 20 70" stroke="#5AB4E5" stroke-width="4" fill="none"/><path d="M30 17 h40 M40 30 h20 M40 50 h20 M30 63 h40" stroke="#F7C548" stroke-width="3"/></svg>DNA</div>';
+  UNIT.sortItems($('zoomList'), ZOOM);
+  UNIT.sortable($('zoomList'), function(){ $('zoomFb').textContent = ''; });
+  $('zoomCheck').addEventListener('click', function(){ UNIT.checkOrder($('zoomList'), ZOOM, $('zoomFb'), '1-1-c2', 'zoom-1-1', '細胞核在細胞裡，染色體在細胞核裡，DNA 是組成染色體的遺傳物質。'); });
+
+  /* 找另一半：6 條染色體 = 3 對 */
+  var PAIRS = [
+    { p:'L', len:54, band:[14, 34], c:'#F29A4A' }, { p:'L', len:54, band:[14, 34], c:'#E86A5C' },
+    { p:'M', len:40, band:[22], c:'#8FD39B' }, { p:'M', len:40, band:[22], c:'#3F9A55' },
+    { p:'S', len:26, band:[8, 16], c:'#5AB4E5' }, { p:'S', len:26, band:[8, 16], c:'#2F86B8' }
+  ];
+  function pairSvg(o){
+    var y0 = 34 - o.len / 2;
+    return '<svg viewBox="0 0 30 70" width="30" height="70" aria-hidden="true"><rect x="9" y="' + y0 + '" width="12" height="' + o.len + '" rx="6" fill="' + o.c + '" filter="url(#cl-tex)"/>' +
+      o.band.map(function(b){ return '<rect x="9" y="' + (y0 + b) + '" width="12" height="4" fill="#fff" opacity=".75"/>'; }).join('') + '</svg>';
+  }
+  var pairDone = 0, pairMiss = 0, pickedPair = null;
+  $('pairPool').innerHTML = B1.shuffle(PAIRS).map(function(o, i){ return '<button type="button" class="chip" data-p="' + o.p + '" aria-label="染色體，長度 ' + o.len + '">' + pairSvg(o) + '</button>'; }).join('');
+  $('pairPool').querySelectorAll('button').forEach(function(b){
+    b.addEventListener('click', function(){
+      if(b.disabled) return;
+      if(!pickedPair){ pickedPair = b; b.classList.add('picked'); B1.sound.play('sel'); return; }
+      if(pickedPair === b){ b.classList.remove('picked'); pickedPair = null; return; }
+      var fb = $('pairFb');
+      if(pickedPair.getAttribute('data-p') === b.getAttribute('data-p')){
+        [pickedPair, b].forEach(function(x){ x.classList.remove('picked'); x.classList.add('ok'); x.disabled = true; });
+        b.parentNode.insertBefore(b, pickedPair.nextSibling);
+        pairDone++; B1.sound.play('pop');
+        fb.className = 'fb ok'; fb.textContent = pairDone < 3 ? '○ 配成一對！還有 ' + (3 - pairDone) + ' 對。' : '○ 3 對都找到了！這個細胞有 6 條染色體、3 對。人的體細胞則有 23 對。';
+        if(pairDone === 3){ B1.sound.play('win'); B1.rewardOnce('pair-1-1', 3, '染色體配對完成'); B1.record('1-1-c2', pairMiss === 0, '', 'pair', 'page'); }
+      } else {
+        pairMiss++; var p = pickedPair; p.classList.remove('picked'); B1.sound.play('ng');
+        fb.className = 'fb ng'; fb.textContent = '✕ 這兩條長度或花紋不一樣，不是一對。';
+      }
+      pickedPair = null;
+    });
+  });
+
+  /* 任務 3：數一數 */
+  var m1 = false, m2 = false;
+  numPick($('mitoQ1'), [2, 4, 8], 4, function(ok, n){
+    $('mitoFb').className = 'fb ' + (ok ? 'ok' : 'ng');
+    $('mitoFb').textContent = ok ? '○ 對！複製後再平均分配，數目不變。' : (n === 2 ? '✕ 數目沒有減半喔！分裂前染色體先複製了。' : '✕ 不會變多，複製的兩份被分到兩個細胞。');
+    B1.record('1-1-c3', ok, ok ? '' : 'M4', 'mito-q1', 'page'); if(ok){ m1 = true; if(m2) B1.rewardOnce('mito-q', 3, '分裂數目答對'); }
+  });
+  numPick($('mitoQ2'), [23, 46, 92], 46, function(ok, n){
+    $('mitoFb').className = 'fb ' + (ok ? 'ok' : 'ng');
+    $('mitoFb').textContent = ok ? '○ 對！細胞分裂產生的子細胞和原細胞染色體數目相同。' : (n === 23 ? '✕ 減半是「減數分裂」，皮膚細胞進行的是細胞分裂。' : '✕ 數目不會加倍喔。');
+    B1.record('1-1-c3', ok, ok ? '' : 'M4', 'mito-q2', 'page'); if(ok){ m2 = true; if(m1) B1.rewardOnce('mito-q', 3, '分裂數目答對'); }
+  });
+
+  /* ---------- 任務 4：倍增器＋分類 ---------- */
+  function drawDots(n){
+    var c = Math.pow(2, n), shown = Math.min(c, 256), s = '';
+    for(var i = 0; i < shown; i++) s += '<span style="display:inline-block;width:' + (n > 6 ? 10 : 16) + 'px;height:' + (n > 6 ? 10 : 16) + 'px;margin:2px;border-radius:50%;background:#F7C548;box-shadow:inset -2px -2px 0 rgba(0,0,0,.12)"></span>';
+    $('dotBox').innerHTML = s + (c > shown ? '<div class="dim" style="font-size:.85rem">（畫面只顯示 256 個，實際有 ' + c + ' 個）</div>' : '');
+    $('nVal').textContent = n + ' 次 → ' + c + ' 個細胞';
+  }
+  $('nSlider').addEventListener('input', function(){ var n = Number(this.value); drawDots(n); B1.sound.play('pop'); if(n === 10) B1.rewardOnce('double-1-1', 2, '分裂 10 次變成 1024 個細胞'); });
+  drawDots(0);
+  UNIT.classify($('meanBox'), [
+    { t:'草履蟲一分為二', bin:'new' }, { t:'細菌一個變兩個', bin:'new' },
+    { t:'嬰兒長成大人', bin:'grow' }, { t:'受精卵發育成胚胎', bin:'grow' }, { t:'大樹的樹幹越長越粗', bin:'grow' },
+    { t:'擦傷的皮膚癒合', bin:'fix' }, { t:'骨折的骨頭癒合', bin:'fix' }
+  ], [
+    { id:'new', name:'單細胞生物：產生新個體' }, { id:'grow', name:'多細胞生物：生長' }, { id:'fix', name:'多細胞生物：修補' }
+  ], function(miss){
+    B1.rewardOnce('mean-1-1', 3, '細胞分裂的意義分類完成'); B1.record('1-1-c4', miss === 0, miss ? 'M6' : '', 'mean-sort', 'page');
+  });
+
+  /* ---------- 任務 5：生殖細胞染色體數目 ---------- */
+  var GAM = [{ n:'🧑 人', b:46, opts:[23, 46, 92] }, { n:'🐶 狗', b:78, opts:[39, 78, 156] }, { n:'🪰 果蠅', b:8, opts:[2, 4, 8] }], gOk = {};
+  $('gameteTbl').querySelector('tbody').innerHTML = GAM.map(function(g, i){ return '<tr><td><b>' + g.n + '</b></td><td>' + g.b + ' 條</td><td><div class="numpick" style="justify-content:center" id="gam' + i + '"></div></td></tr>'; }).join('');
+  GAM.forEach(function(g, i){
+    numPick($('gam' + i), g.opts, g.b / 2, function(ok, n){
+      var fb = $('gameteFb'); fb.className = 'fb ' + (ok ? 'ok' : 'ng');
+      fb.textContent = ok ? '○ ' + g.n.slice(-1) + '的生殖細胞有 ' + n + ' 條，是體細胞的一半。' : (n === g.b ? '✕ 生殖細胞經過減數分裂，數目會減半。' : '✕ 再算一次：體細胞的一半是多少？');
+      B1.record('1-1-c5', ok, ok ? '' : (n === g.b ? 'M7' : 'M8'), 'gamete-' + i, 'page');
+      if(ok){ gOk[i] = 1; if(Object.keys(gOk).length === GAM.length) B1.rewardOnce('gamete-1-1', 3, '生殖細胞數目全對'); }
+    });
+  });
+
+  /* ---------- 任務 6：比較＋受精算式 ---------- */
+  UNIT.classify($('cmpBox'), [
+    { t:'分裂前染色體先複製一次', bin:'both' }, { t:'子細胞染色體數目與原細胞相同', bin:'mito' },
+    { t:'子細胞染色體數目減半', bin:'meio' }, { t:'產生精子和卵', bin:'meio' },
+    { t:'使身體生長、修補', bin:'mito' }, { t:'成對的染色體分開', bin:'meio' },
+    { t:'細胞連續分裂兩次', bin:'meio' }, { t:'單細胞生物靠它產生新個體', bin:'mito' }
+  ], [
+    { id:'mito', name:'細胞分裂' }, { id:'meio', name:'減數分裂' }, { id:'both', name:'兩者都有' }
+  ], function(miss){
+    B1.rewardOnce('cmp-1-1', 3, '兩種分裂比較完成'); B1.record('1-1-c6', miss === 0, miss ? 'M4' : '', 'cmp-sort', 'page');
+  });
+  numPick($('zyQ'), [23, 46, 92], 46, function(ok, n){
+    $('zyN').textContent = ok ? '46' : '？';
+    $('zyFb').className = 'fb ' + (ok ? 'ok' : 'ng');
+    $('zyFb').textContent = ok ? '○ 23 ＋ 23 ＝ 46！減數分裂讓數目減半，受精後恢復，所以每一代都維持 46 條。' : (n === 92 ? '✕ 精子和卵只有 23 條，不是 46 條喔。' : '✕ 精子和卵都有染色體，要加起來。');
+    B1.record('1-1-c6', ok, ok ? '' : 'M9', 'zygote', 'page'); if(ok) B1.rewardOnce('zygote-1-1', 2, '受精算式答對');
+  });
+})();
+</script>
+</body>
+</html>
