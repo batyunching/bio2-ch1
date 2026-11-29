@@ -106,7 +106,7 @@
     <div class="q-head"><span class="no">任務 5</span><h2>減數分裂與生殖細胞</h2><span class="q-state"></span></div>
     <div class="q-body">
       <p>精子和卵稱為<b>生殖細胞</b>，是經由<b>減數分裂</b>產生的。減數分裂時染色體複製一次，細胞連續分裂兩次，<b>成對的染色體分開</b>，最後形成 4 個子細胞，每個只有每一對中的一條，染色體數目是體細胞的<b>一半</b>。</p>
-      <div class="keybox">🧶 <b>減數分裂翻頁機</b>：注意第 3 格，成對的染色體被分到不同的細胞了。</div>
+      <div class="keybox">🧶 <b>減數分裂翻頁機</b>：注意第 4 格和第 6 格：第一次分裂是「成對的染色體」分開，第二次分裂是「複製的兩份」分開。</div>
       <div class="cellstage" id="meioStage"></div>
       <div class="cap" id="meioCap" aria-live="polite"></div>
       <div class="frames" id="meioFrames"></div>
@@ -237,8 +237,8 @@
     { t:'① 原本的細胞', s:'細胞核裡有 4 條染色體（2 對）', d:function(){ return cell(240, 120, 120, 95, true) + set4(240, 122, false); } },
     { t:'② 染色體複製', s:'每條染色體複製成相同的兩份，連在一起', d:function(){ return cell(240, 120, 120, 95, true) + set4(240, 122, true); } },
     { t:'③ 排列在中央', s:'複製好的染色體排列在細胞中央', d:function(){ return cell(240, 120, 120, 95, false) + line() + column(240, true); } },
-    { t:'④ 分開移向兩端', s:'連在一起的兩份分開，平均移向細胞兩端', d:function(){ return cell(240, 120, 160, 88, false) + column(165, false) + column(315, false) + arrow(130, 120, -1) + arrow(350, 120, 1); } },
-    { t:'⑤ 細胞質分成兩半', s:'細胞從中間凹陷，分成兩半', d:function(){ return cell(160, 120, 96, 84, false) + cell(320, 120, 96, 84, false) + column(150, false) + column(330, false); } },
+    { t:'④ 分開移向兩端', s:'連在一起的兩份分開，平均移向細胞兩端', d:function(){ return cell(240, 120, 170, 102, false) + column(172, false) + column(308, false) + arrow(120, 120, -1) + arrow(360, 120, 1); } },
+    { t:'⑤ 細胞質分成兩半', s:'細胞從中間凹陷，分成兩半', d:function(){ return cell(160, 120, 98, 96, false) + cell(320, 120, 98, 96, false) + column(152, false) + column(328, false); } },
     { t:'⑥ 兩個子細胞', s:'每個子細胞都有 4 條染色體，和原本的細胞相同', d:function(){ return cell(122, 120, 104, 88, true) + set4(122, 122, false, .95) + cell(358, 120, 104, 88, true) + set4(358, 122, false, .95); } }
   ];
   function four(cx, a, b){ return cell(cx, 120, 52, 64, true) + chrom(cx - 9, 112, 30, a, false, -8) + chrom(cx + 11, 128, 18, b, false, 14); }
@@ -246,8 +246,10 @@
     { t:'① 原本的細胞', s:'要產生精子或卵的細胞，有 4 條染色體（2 對）', d:MITO[0].d },
     { t:'② 染色體複製一次', s:'每條染色體複製成相同的兩份', d:MITO[1].d },
     { t:'③ 成對的染色體配對', s:'同一對的兩條靠在一起，排在細胞中央', d:function(){ return cell(240, 120, 120, 95, false) + chrom(222, 82, 46, 'A1', true, 0) + chrom(258, 82, 46, 'A2', true, 0) + chrom(222, 158, 28, 'B1', true, 0) + chrom(258, 158, 28, 'B2', true, 0) + '<rect x="204" y="52" width="72" height="60" rx="12" fill="none" stroke="#8A6E58" stroke-width="2" stroke-dasharray="5 5"/><rect x="204" y="136" width="72" height="44" rx="12" fill="none" stroke="#8A6E58" stroke-width="2" stroke-dasharray="5 5"/>'; } },
-    { t:'④ 第一次分裂', s:'成對的染色體分開，各進入一個細胞（數目減半了！）', d:function(){ return cell(122, 120, 104, 88, false) + chrom(122, 96, 46, 'A1', true, 0) + chrom(122, 158, 28, 'B1', true, 0) + cell(358, 120, 104, 88, false) + chrom(358, 96, 46, 'A2', true, 0) + chrom(358, 158, 28, 'B2', true, 0); } },
-    { t:'⑤ 第二次分裂', s:'複製的兩份再分開：共 4 個生殖細胞，各有 2 條染色體，不成對', d:function(){ return four(64, 'A1', 'B1') + four(180, 'A1', 'B1') + four(300, 'A2', 'B2') + four(416, 'A2', 'B2'); } }
+    { t:'④ 第一次分裂：成對的分開', s:'成對的兩條染色體分開，各自移向細胞兩端（複製的兩份仍連在一起）', d:function(){ return cell(240, 120, 170, 102, false) + chrom(172, 82, 46, 'A1', true, 0) + chrom(172, 158, 28, 'B1', true, 0) + chrom(308, 82, 46, 'A2', true, 0) + chrom(308, 158, 28, 'B2', true, 0) + arrow(120, 120, -1) + arrow(360, 120, 1); } },
+    { t:'⑤ 第一次分裂完成', s:'形成 2 個細胞，每個只有每一對中的一條（數目減半了！）', d:function(){ return cell(122, 120, 104, 88, false) + chrom(122, 96, 46, 'A1', true, 0) + chrom(122, 158, 28, 'B1', true, 0) + cell(358, 120, 104, 88, false) + chrom(358, 96, 46, 'A2', true, 0) + chrom(358, 158, 28, 'B2', true, 0); } },
+    { t:'⑥ 第二次分裂：複製的兩份分開', s:'每個細胞裡，連在一起的兩份分開，各自移向細胞兩端', d:function(){ return cell(120, 120, 112, 92, false) + chrom(80, 96, 46, 'A1', false, 0) + chrom(80, 158, 28, 'B1', false, 0) + chrom(160, 96, 46, 'A1', false, 0) + chrom(160, 158, 28, 'B1', false, 0) + arrow(54, 128, -1) + arrow(186, 128, 1) + cell(360, 120, 112, 92, false) + chrom(320, 96, 46, 'A2', false, 0) + chrom(320, 158, 28, 'B2', false, 0) + chrom(400, 96, 46, 'A2', false, 0) + chrom(400, 158, 28, 'B2', false, 0) + arrow(294, 128, -1) + arrow(426, 128, 1); } },
+    { t:'⑦ 第二次分裂完成', s:'共形成 4 個生殖細胞，各有 2 條染色體，不成對', d:function(){ return four(64, 'A1', 'B1') + four(180, 'A1', 'B1') + four(300, 'A2', 'B2') + four(416, 'A2', 'B2'); } }
   ];
 
   function flipbook(stageEl, capEl, framesEl, frames, concept, rewardKey){
