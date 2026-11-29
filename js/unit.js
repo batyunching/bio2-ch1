@@ -275,8 +275,8 @@
     chips.querySelectorAll('.chip').forEach(function(ch){
       ch.addEventListener('click', function(){
         if(!picked){ fb.className = 'fb'; fb.textContent = '先點上面的一張卡片喔。'; return; }
-        var id = picked.getAttribute('data-id');
-        if(ch.getAttribute('data-id') === id){
+        var id = picked.getAttribute('data-id'), want = items.filter(function(c){ return c.id === id; })[0].ans;
+        if(ch.getAttribute('data-id') === id || ch.textContent === want){
           picked.classList.remove('picked'); picked.classList.add('ok'); picked.querySelector('.ans').textContent = ch.textContent;
           ch.remove(); picked = null; done++; B1.sound.play('pop');
           fb.className = 'fb ok'; fb.textContent = done === items.length ? '○ 全部配對完成！' + (opt.doneText || '') : '○ 配對成功！還有 ' + (items.length - done) + ' 個。';
@@ -306,6 +306,66 @@
     });
   }
 
+  /* ---------- 數字作答小按鈕組 ---------- */
+  function numPick(el, nums, ans, onAnswer){
+    el.innerHTML = nums.map(function(n){ return '<button type="button" data-n="' + n + '">' + n + '</button>'; }).join('');
+    el.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){
+        var ok = Number(b.getAttribute('data-n')) === ans;
+        el.querySelectorAll('button').forEach(function(x){ x.classList.remove('ok', 'ng'); });
+        b.classList.add(ok ? 'ok' : 'ng'); B1.sound.play(ok ? 'ok' : 'ng');
+        onAnswer(ok, Number(b.getAttribute('data-n')));
+      });
+    });
+  }
+
+  /* ---------- 定格翻頁機：frames=[{t,s,d:function(){return svg 內容}}] ---------- */
+  function flipbook(stageEl, capEl, framesEl, frames, concept, rewardKey, vb){
+    vb = vb || '0 0 480 240';
+    var cur = 0, timer = null, seen = {};
+    framesEl.innerHTML = '<button type="button" data-a="prev" aria-label="上一格">◀</button>' +
+      frames.map(function(f, i){ return '<button type="button" data-i="' + i + '" aria-label="第 ' + (i + 1) + ' 格：' + f.t + '">' + (i + 1) + '</button>'; }).join('') +
+      '<button type="button" data-a="next" aria-label="下一格">▶</button><button type="button" data-a="play" style="padding:0 14px">🎬 定格播放</button>';
+    function show(i){
+      cur = Math.max(0, Math.min(frames.length - 1, i)); seen[cur] = 1;
+      stageEl.innerHTML = '<svg viewBox="' + vb + '" role="img" aria-label="' + frames[cur].t + '：' + frames[cur].s + '">' + frames[cur].d() + '</svg>';
+      capEl.innerHTML = frames[cur].t + '<small>' + frames[cur].s + '</small>';
+      framesEl.querySelectorAll('[data-i]').forEach(function(b){ b.setAttribute('aria-pressed', Number(b.getAttribute('data-i')) === cur); });
+      B1.sound.play('paper');
+      if(Object.keys(seen).length === frames.length && rewardKey){ if(B1.rewardOnce(rewardKey, 2, '翻頁機看完了')) B1.record(concept, true, '', rewardKey, 'page'); }
+    }
+    function stop(){ clearInterval(timer); timer = null; framesEl.querySelector('[data-a="play"]').textContent = '🎬 定格播放'; }
+    framesEl.addEventListener('click', function(e){
+      var b = e.target.closest('button'); if(!b) return;
+      var a = b.getAttribute('data-a');
+      if(a === 'play'){
+        if(timer){ stop(); return; }
+        b.textContent = '⏸ 暫停'; show(0);
+        timer = setInterval(function(){ if(cur >= frames.length - 1){ stop(); return; } show(cur + 1); }, 1100);
+        return;
+      }
+      stop();
+      if(a === 'prev') show(cur - 1); else if(a === 'next') show(cur + 1); else show(Number(b.getAttribute('data-i')));
+    });
+    show(0);
+  }
+
+  /* ---------- 頁面上的小問答：miniQ(el, 題目, [選項…], 正確索引, 詳解, 概念, 迷思{索引:'M?'}) ---------- */
+  function miniQ(el, q, opts, ans, exp, concept, myth, rewardKey){
+    var order = B1.shuffle(opts.map(function(t, k){ return k; }));
+    el.innerHTML = '<p style="margin:.2em 0;font-weight:700">' + q + '</p><ul class="opts">' + order.map(function(k){ return '<li><button type="button" data-k="' + k + '">' + opts[k] + '</button></li>'; }).join('') + '</ul><div class="fb" aria-live="polite"></div>';
+    el.querySelectorAll('[data-k]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var k = Number(b.getAttribute('data-k')), ok = k === ans;
+        el.querySelectorAll('[data-k]').forEach(function(x){ x.classList.remove('ok', 'ng'); });
+        b.classList.add(ok ? 'ok' : 'ng'); B1.sound.play(ok ? 'ok' : 'ng');
+        var fb = el.querySelector('.fb'); fb.className = 'fb ' + (ok ? 'ok' : 'ng'); fb.innerHTML = (ok ? '○ 答對了！' : '✕ 再想想。') + (ok ? exp : '');
+        B1.record(concept, ok, (!ok && myth && myth[k]) ? myth[k] : '', 'mq-' + (rewardKey || concept), 'page');
+        if(ok && rewardKey) B1.rewardOnce(rewardKey, 2, '小問答答對');
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', initQuests);
-  window.UNIT = { bindFinale:bindFinale, match:match, checkOrder:checkOrder, finaleFor:finaleFor, openCheck:openCheck, finale:finale, classify:classify, sortable:sortable, sortItems:sortItems, seg:seg, refreshMini:refreshMini, closeOv:closeOv, overlay:overlay };
+  window.UNIT = { miniQ:miniQ, numPick:numPick, flipbook:flipbook, bindFinale:bindFinale, match:match, checkOrder:checkOrder, finaleFor:finaleFor, openCheck:openCheck, finale:finale, classify:classify, sortable:sortable, sortItems:sortItems, seg:seg, refreshMini:refreshMini, closeOv:closeOv, overlay:overlay };
 })();

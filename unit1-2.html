@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1-2 無性生殖｜多肉盆栽溫室｜下冊第1章 新生命的誕生</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://batyunching.github.io/bio/js/account.js" data-chapter="b2ch1" data-prefix="b2ch1."></script>
+</head>
+<body data-page="1-2" data-root="./">
+<main class="wrap unit-2">
+  <div class="paper tape mt">
+    <div class="unit-hero">
+      <div id="heroIc"></div>
+      <div>
+        <span class="code">1-2　多肉盆栽溫室｜課本 p.15–19</span>
+        <h1>無性生殖</h1>
+        <div id="intro"></div>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;font-weight:700"><span>任務進度</span><span data-unit-progress-text>0 / 6</span></div>
+        <div class="meter" data-unit-progress="1-2"><i style="width:0"></i></div>
+        <div data-unit-badge style="display:flex;align-items:center;gap:8px;margin-top:8px"></div>
+        <div class="btns mt"><a class="btn ghost small" href="#finale">✂ 直接收工挑戰</a></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 任務 1 -->
+  <section class="quest" id="1-2-c1" data-id="1-2-c1">
+    <div class="q-head"><span class="no">任務 1</span><h2>無性生殖的特點</h2><span class="q-state"></span></div>
+    <div class="q-body">
+      <p><b>無性生殖</b>不需要精子和卵結合，由親代直接產生子代。子代的遺傳物質和親代<b>相同</b>，所以特徵和親代<b>非常相似</b>。有性生殖的子代則從雙親各得到一半遺傳物質，特徵會有差異。</p>
+      <div class="keybox">🧶 <b>影印機還是調色盤？</b>切換兩種生殖方式，看看子代長什麼樣子。</div>
+      <div class="seg" id="copySeg"><button data-v="a" aria-pressed="true">無性生殖</button><button data-v="s">有性生殖</button></div>
+      <div class="cellstage mt" id="copyStage"></div>
+      <p class="cap" id="copyCap"></p>
+      <div class="keybox mt">🧶 每句話說的是哪一種生殖？先點卡片，再點籃子。</div>
+      <div id="copyBox"></div>
+    </div>
+    <div class="q-foot"><button class="btn got"></button></div>
+  </section>
+
+  <!-- 任務 2 -->
+  <section class="quest" id="1-2-c2" data-id="1-2-c2">
+    <div class="q-head"><span class="no">任務 2</span><h2>分裂、出芽、斷裂生殖</h2><span class="q-state"></span></div>
+    <div class="q-body">
+      <table class="tbl">
+        <thead><tr><th>方式</th><th>怎麼產生新個體</th><th>例子</th></tr></thead>
+        <tbody>
+          <tr><td><b>分裂生殖</b></td><td>一個個體直接分裂成兩個</td><td>草履蟲、細菌</td></tr>
+          <tr><td><b>出芽生殖</b></td><td>母體長出小芽體，芽體長大後脫離或留在母體上</td><td>酵母菌、水螅</td></tr>
+          <tr><td><b>斷裂生殖</b></td><td>身體斷成數段，每一段再長成完整的個體</td><td>渦蟲</td></tr>
+        </tbody>
+      </table>
+      <div class="keybox">🧶 <b>渦蟲剪剪看</b>：選一種剪法，按「剪下去」，再一格一格看斷片怎麼長回完整的渦蟲。</div>
+      <div class="seg" id="cutSeg"><button data-v="2" aria-pressed="true">剪成 2 段</button><button data-v="3">剪成 3 段</button></div>
+      <div class="cellstage mt" id="wormStage"></div>
+      <div class="btns mt" style="justify-content:center"><button class="btn small" id="cutBtn">✂ 剪下去</button><button class="btn small ghost" id="growBtn" disabled>▶ 長回來</button></div>
+      <div class="keybox mt">🧶 配對：先點生物，再點牠的生殖方式。</div>
+      <div class="cellgrid" id="wayGrid"></div>
+      <div class="fnchips" id="wayChips"></div>
+      <div class="fb" id="wayFb" aria-live="polite"></div>
+    </div>
+    <div class="q-foot"><button class="btn got"></button></div>
+  </section>
+
+  <!-- 任務 3 -->
+  <section class="quest" id="1-2-c3" data-id="1-2-c3">
+    <div class="q-head"><span class="no">任務 3</span><h2>孢子繁殖</h2><span class="q-state"></span></div>
+    <div class="q-body">
+      <p>黴菌、香菇等真菌和蕨類，會產生大量又小又輕的<b>孢子</b>。孢子隨風或水散布，落到<b>溫暖潮溼</b>等適合的環境，就能萌發長成新個體，這種方式稱為<b>孢子繁殖</b>。蕨類的孢子囊常長在<b>葉背</b>。</p>
+      <div class="keybox">🧶 <b>孢子降落傘</b>：點一下黴菌的孢子囊放出孢子，再選孢子落在哪裡，看看會不會長出新黴菌。</div>
+      <div class="cellstage" id="sporeStage"></div>
+      <div class="btns mt" style="justify-content:center"><button class="btn small" id="sporeBtn">💨 放出孢子</button></div>
+      <div class="seg mt" id="landSeg" hidden><button data-v="dry" aria-pressed="true">乾燥的餅乾</button><button data-v="wet">潮溼溫暖的麵包</button><button data-v="cold">冷凍庫裡的冰塊</button></div>
+      <div class="fb" id="sporeFb" aria-live="polite"></div>
+      <div class="keybox mt">🧶 哪些生物會用孢子繁殖？</div>
+      <div id="sporeBox"></div>
+    </div>
+    <div class="q-foot"><button class="btn got"></button></div>
+  </section>
+
+  <!-- 任務 4 -->
+  <section class="quest" id="1-2-c4" data-id="1-2-c4">
+    <div class="q-head"><span class="no">任務 4</span><h2>營養器官繁殖</h2><span class="q-state"></span></div>
+    <div class="q-body">
+      <p>植物的<b>根、莖、葉</b>是營養器官。有些植物不靠種子，直接由營養器官長出新植株，稱為<b>營養器官繁殖</b>。例如甘薯的<b>根</b>、馬鈴薯的<b>莖</b>（塊莖上的芽眼會長出新芽）、草莓的走莖、落地生根的<b>葉</b>。</p>
+      <div class="keybox">🧶 ① 這些新植株是從哪一種營養器官長出來的？</div>
+      <div id="organBox"></div>
+      <div class="keybox mt">🧶 ② <b>馬鈴薯切切看</b>：馬鈴薯被切成 6 塊，點出種下去<b>會長出新芽</b>的幾塊，再按檢查。</div>
+      <div class="chips" id="potato" style="gap:12px;justify-content:center"></div>
+      <div class="btns mt" style="justify-content:center"><button class="btn small" id="potatoCheck">檢查</button></div>
+      <div class="fb" id="potatoFb" aria-live="polite" style="text-align:center"></div>
+    </div>
+    <div class="q-foot"><button class="btn got"></button></div>
+  </section>
+
+  <!-- 任務 5 -->
+  <section class="quest" id="1-2-c5" data-id="1-2-c5">
+    <div class="q-head"><span class="no">任務 5</span><h2>人為營養繁殖與組織培養</h2><span class="q-state"></span></div>
+    <div class="q-body">
+      <p>人們利用植物能以營養器官繁殖的特性，發展出<b>扦插</b>、<b>壓條</b>、<b>嫁接</b>等方法，快速繁殖出性狀相同的植株。<b>組織培養</b>則是取植物的一小塊組織，在無菌的培養基中培養成許多新植株，例如蘭花苗。複製羊「桃莉」也是不經精卵結合產生的，屬於無性生殖。</p>
+      <div class="keybox">🧶 ① 配對：先點方法，再點它的做法。</div>
+      <div class="cellgrid" id="artGrid"></div>
+      <div class="fnchips" id="artChips"></div>
+      <div class="fb" id="artFb" aria-live="polite"></div>
+      <div class="keybox mt">🧶 ② <b>嫁接小園丁</b>：果農把甜橘的枝條（接穗）接到耐病的酸橘樹幹（砧木）上。</div>
+      <div class="cellstage" id="graftStage"></div>
+      <div id="graftQ" class="mt"></div>
+    </div>
+    <div class="q-foot"><button class="btn got"></button></div>
+  </section>
+
+  <!-- 任務 6 -->
+  <section class="quest" id="1-2-c6" data-id="1-2-c6">
+    <div class="q-head"><span class="no">任務 6</span><h2>無性生殖的優缺點</h2><span class="q-state"></span></div>
+    <div class="q-body">
+      <p>無性生殖<b>速度快</b>、不需要另一個個體，也能<b>保留親代的優良性狀</b>。但子代的遺傳物質都相同，<b>環境改變或病害來襲</b>時，可能一起受害。</p>
+      <div class="keybox">🧶 <b>病害來襲模擬</b>：先選一種種植方式，再按「病害來襲」。</div>
+      <div class="seg" id="fieldSeg"><button data-v="a" aria-pressed="true">全部用扦插（無性）</button><button data-v="s">用種子種（有性）</button></div>
+      <div class="cellstage mt" id="fieldStage"></div>
+      <div class="btns mt" style="justify-content:center"><button class="btn small" id="sickBtn">🐛 病害來襲</button><button class="btn small ghost" id="resetBtn">↺ 重新種</button></div>
+      <div class="fb" id="fieldFb" aria-live="polite" style="text-align:center"></div>
+      <div class="keybox mt">🧶 這些是無性生殖的優點還是缺點？</div>
+      <div id="proBox"></div>
+    </div>
+    <div class="q-foot"><button class="btn got"></button></div>
+  </section>
+
+  <section class="paper mt tape" id="finale" style="margin-top:34px">
+    <div class="boss-bar">
+      <div id="finIc"></div>
+      <div style="flex:1">
+        <h2 style="margin:0">收工挑戰｜多肉盆栽溫室</h2>
+        <p style="margin:.2em 0">5 題裡答對 4 題就完成作品，得到「盆栽徽章」。有 3 顆毛線球，代表可以錯 3 次；用完也能馬上再做，不影響成績。</p>
+      </div>
+      <button class="btn" id="finBtn">✂ 開始收工挑戰</button>
+    </div>
+  </section>
+
+  <section class="paper mt" style="margin-top:28px">
+    <h2>📌 隨課重點</h2>
+    <ol style="margin:0;padding-left:1.4em">
+      <li>無性生殖：不需精子和卵結合，子代遺傳物質與親代相同，特徵相似。</li>
+      <li>分裂生殖（草履蟲、細菌）、出芽生殖（酵母菌、水螅）、斷裂生殖（渦蟲）、孢子繁殖（黴菌、香菇、蕨類）。</li>
+      <li>營養器官繁殖：由根（甘薯）、莖（馬鈴薯、草莓走莖）、葉（落地生根）長出新植株。</li>
+      <li>人為營養繁殖：扦插、壓條、嫁接；組織培養可大量繁殖相同的植株。嫁接後結出的果實與接穗相同。</li>
+      <li>優點：繁殖快、保留優良性狀；缺點：子代遺傳相同，環境改變或病害時可能全部受害。</li>
+    </ol>
+    <div class="btns mt"><a class="btn ghost small" href="lab.html">🔬 到工作台做實驗 1-1</a><a class="btn ghost small" href="index.html">回育苗村地圖</a></div>
+  </section>
+</main>
+
+<script src="js/clay.js"></script>
+<script src="js/clay-b1.js"></script>
+<script src="js/common.js"></script>
+<script src="data/selfcheck.js"></script>
+<script src="data/myths.js"></script>
+<script src="js/unit.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $ = B1.$, C = CLAY.h.C;
+  CLAY.ensureDefs();
+  $('heroIc').innerHTML = CLAY.svg('greenhouse', 150, { cls:'wobble' });
+  $('finIc').innerHTML = CLAY.svg('kalanchoe', 120, { cls:'wobble' });
+  UNIT.finaleFor('1-2', $('finBtn'));
+  B1.talk($('intro'), [
+    { who:'小泡泡', t:'溫室裡的多肉，掉一片葉子在土上就長出一棵新的！它沒有開花、也沒有結種子耶。' },
+    { who:'波吉博士', t:'這就是<b>無性生殖</b>。完成 6 個任務、通過收工挑戰，就能拿到<b>盆栽徽章</b>。' }
+  ]);
+
+  /* 黏土小盆栽：花色代表遺傳特徵 */
+  function pot(x, y, petal, center, sick){
+    var leaf = sick ? '#A89B7E' : '#5DB36B', p = sick ? '#C9BBA6' : petal;
+    var s = '<g>' + C('rect', { x:x - 18, y:y + 26, width:36, height:26, rx:5 }, '#C97B4A') +
+      '<path d="M' + x + ' ' + (y + 26) + ' V' + (y - 4) + '" stroke="' + leaf + '" stroke-width="4"/>' +
+      C('ellipse', { cx:x - 10, cy:y + 14, rx:10, ry:5 }, leaf) + C('ellipse', { cx:x + 10, cy:y + 10, rx:10, ry:5 }, leaf);
+    for(var i = 0; i < 5; i++) s += '<ellipse cx="' + x + '" cy="' + (y - 16) + '" rx="6" ry="11" fill="' + p + '" transform="rotate(' + (i * 72) + ' ' + x + ' ' + (y - 6) + ')"/>';
+    return s + '<circle cx="' + x + '" cy="' + (y - 6) + '" r="6" fill="' + (sick ? '#8A7E6A' : center) + '"/></g>';
+  }
+  function arrowR(x, y){ return '<path d="M' + x + ' ' + y + ' h36 m-9 -7 l9 7 l-9 7" stroke="#8A6E58" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'; }
+
+  /* ---------- 任務 1 ---------- */
+  UNIT.seg($('copySeg'), function(v){
+    var s = v === 'a'
+      ? pot(70, 90, '#F28CA8', '#E8A33A') + arrowR(120, 100) + pot(220, 90, '#F28CA8', '#E8A33A') + pot(300, 90, '#F28CA8', '#E8A33A') + pot(380, 90, '#F28CA8', '#E8A33A')
+      : pot(50, 90, '#F28CA8', '#E8A33A') + '<text x="90" y="100" font-size="22" font-weight="700" fill="#8A6E58" text-anchor="middle">＋</text>' + pot(130, 90, '#F7C548', '#C56F22') + arrowR(170, 100) + pot(260, 90, '#F29A4A', '#E8A33A') + pot(330, 90, '#F28CA8', '#C56F22') + pot(400, 90, '#F7C548', '#E8A33A');
+    $('copyStage').innerHTML = '<svg viewBox="0 0 450 160" role="img" aria-label="' + (v === 'a' ? '一個親代產生三個一模一樣的子代' : '兩個親代產生三個特徵各有不同的子代') + '">' + s + '</svg>';
+    $('copyCap').innerHTML = v === 'a' ? '一個親代 → 子代和親代<b>一模一樣</b>（像影印機）' : '兩個親代 → 子代特徵<b>各有不同</b>（像調色盤）';
+  });
+  UNIT.classify($('copyBox'), [
+    { t:'不需要精子和卵結合', bin:'a' }, { t:'子代和親代的遺傳物質相同', bin:'a' }, { t:'只要一個親代就能進行', bin:'a' },
+    { t:'需要精子和卵結合', bin:'s' }, { t:'子代從雙親各得到一半遺傳物質', bin:'s' }, { t:'子代的特徵差異較大', bin:'s' }
+  ], [{ id:'a', name:'無性生殖' }, { id:'s', name:'有性生殖' }], function(miss){
+    B1.rewardOnce('copy-1-2', 3, '生殖方式分類完成'); B1.record('1-2-c1', miss === 0, miss ? 'M10' : '', 'copy-sort', 'page');
+  });
+
+  /* ---------- 任務 2：渦蟲 ---------- */
+  function worm(x, y, len, head, tail, cls){
+    /* head=true 有頭（三角頭＋眼點）；tail=true 有尾端 */
+    var s = '<g class="' + (cls || '') + '">';
+    s += C('rect', { x:x, y:y - 11, width:len, height:22, rx:11 }, '#8C6A52');
+    if(head) s += C('path', { d:'M' + (x + 4) + ' ' + (y - 11) + ' L' + (x - 22) + ' ' + y + ' L' + (x + 4) + ' ' + (y + 11) + 'Z' }, '#8C6A52') + '<circle cx="' + (x - 2) + '" cy="' + (y - 4) + '" r="3" fill="#fff"/><circle cx="' + (x - 2) + '" cy="' + (y + 4) + '" r="3" fill="#fff"/><circle cx="' + (x - 1) + '" cy="' + (y - 4) + '" r="1.5" fill="#2B1D14"/><circle cx="' + (x - 1) + '" cy="' + (y + 4) + '" r="1.5" fill="#2B1D14"/>';
+    if(!tail) s += '<rect x="' + (x + len - 8) + '" y="' + (y - 11) + '" width="8" height="22" fill="#F28CA8" opacity=".7"/>';
+    if(!head) s += '<rect x="' + x + '" y="' + (y - 11) + '" width="8" height="22" fill="#F28CA8" opacity=".7"/>';
+    return s + '</g>';
+  }
+  var cutN = 2, cutStage = 0;
+  function drawWorm(){
+    var s = '', vb = '0 0 460 150';
+    if(cutStage === 0){
+      s = worm(110, 75, 300, true, true);
+      for(var i = 1; i < cutN; i++){ var cx = 110 + 300 * i / cutN; s += '<line x1="' + cx + '" y1="40" x2="' + cx + '" y2="110" stroke="#D9534A" stroke-width="3" stroke-dasharray="6 5"/>'; }
+    } else if(cutStage === 1){
+      var w = 300 / cutN;
+      for(var k = 0; k < cutN; k++) s += worm(70 + k * (w + 40), 75, w - 6, k === 0, k === cutN - 1);
+    } else {
+      var n = cutN;
+      for(var j = 0; j < n; j++) s += worm(40 + j * (420 / n), 75, 420 / n - 60, true, true, 'pop');
+    }
+    $('wormStage').innerHTML = '<svg viewBox="' + vb + '" role="img" aria-label="渦蟲">' + s + '</svg>';
+  }
+  UNIT.seg($('cutSeg'), function(v){ cutN = Number(v); cutStage = 0; $('growBtn').disabled = true; drawWorm(); });
+  $('cutBtn').addEventListener('click', function(){ cutStage = 1; drawWorm(); B1.sound.play('paper'); $('growBtn').disabled = false; B1.toast('粉紅色是剪開的傷口'); });
+  $('growBtn').addEventListener('click', function(){
+    cutStage = 2; drawWorm(); B1.sound.play('win'); $('growBtn').disabled = true;
+    B1.toast(cutN + ' 段都長成完整的渦蟲了！'); B1.rewardOnce('worm-' + cutN, 2, '渦蟲斷裂生殖'); B1.record('1-2-c2', true, '', 'worm', 'page');
+  });
+  UNIT.match($('wayGrid'), $('wayChips'), $('wayFb'), [
+    { id:'para', name:'草履蟲', ans:'分裂生殖' }, { id:'bac', name:'細菌', ans:'分裂生殖' },
+    { id:'yeast', name:'酵母菌', ans:'出芽生殖' }, { id:'hydra', name:'水螅', ans:'出芽生殖' },
+    { id:'plan', name:'渦蟲', ans:'斷裂生殖' }, { id:'mold', name:'麵包黴', ans:'孢子繁殖' }
+  ], '1-2-c2', 'way-1-2');
+
+  /* ---------- 任務 3：孢子 ---------- */
+  var spored = false;
+  function drawSpore(land){
+    var s = '<rect x="0" y="150" width="460" height="30" fill="#E9D6B4"/>';
+    s += '<path d="M100 150 V70" stroke="#C9C0B0" stroke-width="4"/><path d="M120 150 V82" stroke="#C9C0B0" stroke-width="4"/>' +
+      C('circle', { cx:100, cy:64, r:12 }, '#4A4A5A') + C('circle', { cx:120, cy:76, r:10 }, '#4A4A5A') + '<text x="110" y="40" text-anchor="middle" font-size="13" fill="#8A6E58" font-weight="700">孢子囊</text>';
+    if(spored){ for(var i = 0; i < 18; i++){ var x = 150 + (i * 47) % 260, y = 40 + (i * 29) % 90; s += '<circle cx="' + x + '" cy="' + y + '" r="3" fill="#4A4A5A" opacity=".7"/>'; } }
+    if(land){
+      var c = { dry:'#E7C98E', wet:'#E0A85C', cold:'#CFEFF8' }[land];
+      s += C('rect', { x:300, y:118, width:120, height:34, rx:10 }, c);
+      if(land === 'wet'){ for(var k = 0; k < 7; k++) s += '<path d="M' + (312 + k * 15) + ' 120 V' + (100 - (k % 3) * 6) + '" stroke="#C9C0B0" stroke-width="2"/>' + C('circle', { cx:312 + k * 15, cy:98 - (k % 3) * 6, r:5 }, '#5A8F5A'); }
+    }
+    $('sporeStage').innerHTML = '<svg viewBox="0 0 460 180" role="img" aria-label="黏土黴菌與孢子">' + s + '</svg>';
+  }
+  drawSpore();
+  $('sporeBtn').addEventListener('click', function(){ spored = true; drawSpore(); B1.sound.play('paper'); $('landSeg').hidden = false; $('sporeFb').className = 'fb'; $('sporeFb').textContent = '孢子飄出去了！選一個它們落下的地方。'; landInit(); });
+  var landReady = false;
+  function landInit(){
+    if(landReady) return; landReady = true;
+    UNIT.seg($('landSeg'), function(v){
+      drawSpore(v); var ok = v === 'wet';
+      $('sporeFb').className = 'fb ' + (ok ? 'ok' : 'ng');
+      $('sporeFb').textContent = { dry:'太乾燥了，孢子沒有萌發。', wet:'○ 溫暖又潮溼，孢子萌發，長出一片新的黴菌！', cold:'太冷了，孢子沒有萌發。' }[v];
+      if(ok){ B1.rewardOnce('spore-1-2', 2, '孢子找到適合的環境'); B1.record('1-2-c3', true, '', 'spore-land', 'page'); }
+    });
+  }
+  UNIT.classify($('sporeBox'), [
+    { t:'麵包黴', bin:'y' }, { t:'香菇', bin:'y' }, { t:'腎蕨（蕨類）', bin:'y' },
+    { t:'酵母菌', bin:'n' }, { t:'馬鈴薯', bin:'n' }, { t:'草履蟲', bin:'n' }
+  ], [{ id:'y', name:'孢子繁殖' }, { id:'n', name:'其他無性生殖方式' }], function(miss){
+    B1.rewardOnce('sporesort-1-2', 3, '孢子繁殖分類完成'); B1.record('1-2-c3', miss === 0, miss ? 'M12' : '', 'spore-sort', 'page');
+  }, { hint:function(t){ return t.indexOf('酵母') >= 0 ? '酵母菌會長出小芽體喔。' : ''; } });
+
+  /* ---------- 任務 4：營養器官 ---------- */
+  UNIT.classify($('organBox'), [
+    { t:'🍠 甘薯長出新芽', bin:'root' }, { t:'🥔 馬鈴薯芽眼發芽', bin:'stem' }, { t:'🍓 草莓的走莖長出小苗', bin:'stem' },
+    { t:'🫚 薑長出新芽', bin:'stem' }, { t:'🌿 落地生根葉緣長出小苗', bin:'leaf' }, { t:'🍃 秋海棠的葉片插土長出新株', bin:'leaf' }
+  ], [{ id:'root', name:'根' }, { id:'stem', name:'莖' }, { id:'leaf', name:'葉' }], function(miss){
+    B1.rewardOnce('organ-1-2', 3, '營養器官分類完成'); B1.record('1-2-c4', miss === 0, miss ? 'M13' : '', 'organ-sort', 'page');
+  }, { hint:function(t){ return t.indexOf('馬鈴薯') >= 0 ? '馬鈴薯有芽眼，是變形的莖。' : (t.indexOf('甘薯') >= 0 ? '甘薯是膨大的根。' : ''); } });
+  var PIECES = [1, 0, 1, 1, 0, 0];
+  $('potato').innerHTML = PIECES.map(function(e, i){
+    var eyes = e ? '<circle cx="24" cy="20" r="3.5" fill="#7A5530"/><path d="M21 17 q3 -3 6 0" stroke="#7A5530" stroke-width="1.5" fill="none"/>' : '';
+    return '<button type="button" class="chip" data-i="' + i + '" aria-label="第 ' + (i + 1) + ' 塊馬鈴薯' + (e ? '，有芽眼' : '') + '"><svg viewBox="0 0 48 40" width="56" height="46" aria-hidden="true">' + C('path', { d:'M6 10 Q10 2 26 4 Q44 6 42 22 Q40 38 22 36 Q4 34 6 10Z' }, '#E7C98E') + eyes + '</svg></button>';
+  }).join('');
+  $('potato').querySelectorAll('button').forEach(function(b){ b.addEventListener('click', function(){ b.classList.toggle('picked'); B1.sound.play('sel'); }); });
+  $('potatoCheck').addEventListener('click', function(){
+    var ok = true;
+    $('potato').querySelectorAll('button').forEach(function(b){ var e = PIECES[Number(b.getAttribute('data-i'))] === 1; if(b.classList.contains('picked') !== e) ok = false; });
+    $('potatoFb').className = 'fb ' + (ok ? 'ok' : 'ng');
+    $('potatoFb').textContent = ok ? '○ 對！只有帶著芽眼的那幾塊會長出新芽。芽眼長在莖上，所以馬鈴薯是莖。' : '✕ 仔細看每一塊上有沒有「芽眼」（小凹洞）。';
+    B1.sound.play(ok ? 'win' : 'ng'); B1.record('1-2-c4', ok, '', 'potato', 'page'); if(ok) B1.rewardOnce('potato-1-2', 3, '找出有芽眼的馬鈴薯');
+  });
+
+  /* ---------- 任務 5 ---------- */
+  UNIT.match($('artGrid'), $('artChips'), $('artFb'), [
+    { id:'cut', name:'扦插', ans:'剪下枝條插入土中，長出根成為新植株' },
+    { id:'lay', name:'壓條', ans:'枝條還連著母株時讓它長出根，再剪下種植' },
+    { id:'graft', name:'嫁接', ans:'把一種植物的枝條接到另一株植物的莖上' },
+    { id:'tissue', name:'組織培養', ans:'取一小塊組織在無菌培養基中培養成許多植株' }
+  ], '1-2-c5', 'art-1-2');
+  $('graftStage').innerHTML = '<svg viewBox="0 0 460 170" role="img" aria-label="甜橘接穗接到酸橘砧木上">' +
+    '<rect x="40" y="90" width="22" height="70" rx="6" fill="#A0703E"/>' + C('circle', { cx:51, cy:70, r:34 }, '#4FA35F') + C('circle', { cx:40, cy:64, r:8 }, '#F7C548') + '<text x="51" y="22" font-size="13" text-anchor="middle" font-weight="700" fill="#8A6E58">甜橘（接穗）</text>' +
+    '<rect x="160" y="100" width="22" height="60" rx="6" fill="#7A5530"/>' + C('circle', { cx:171, cy:78, r:30 }, '#3F7F4A') + C('circle', { cx:181, cy:74, r:7 }, '#C9D86B') + '<text x="171" y="36" font-size="13" text-anchor="middle" font-weight="700" fill="#8A6E58">酸橘（砧木）</text>' +
+    '<path d="M215 100 h40 m-9 -7 l9 7 l-9 7" stroke="#8A6E58" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+    '<rect x="320" y="110" width="22" height="50" rx="6" fill="#7A5530"/><rect x="321" y="84" width="20" height="30" rx="6" fill="#A0703E"/><rect x="316" y="104" width="30" height="10" rx="3" fill="#FFE9A8"/>' + C('circle', { cx:331, cy:64, r:32 }, '#4FA35F') + '<text x="331" y="168" font-size="12" text-anchor="middle" fill="#8A6E58">膠帶綁好接口</text><text x="400" y="70" font-size="28" text-anchor="middle" fill="#8A6E58">？</text></svg>';
+  UNIT.miniQ($('graftQ'), '這棵嫁接樹以後結出的果實，會像哪一種？', ['甜橘，和接穗相同', '酸橘，和砧木相同', '甜橘和酸橘混合的新口味', '不會結果'], 0, '果實長在接穗的枝條上，遺傳物質和接穗相同，所以結出甜橘；砧木負責提供根和抵抗病害。', '1-2-c5', { 1:'M14', 2:'M14' }, 'graft-1-2');
+
+  /* ---------- 任務 6：病害模擬 ---------- */
+  var fieldMode = 'a', sick = false, COLORS = ['#F28CA8', '#F7C548', '#F29A4A', '#A07CD6', '#FFFDF7', '#E86A5C'], RES = [0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0];
+  function drawField(){
+    var s = '';
+    for(var i = 0; i < 12; i++){
+      var x = 40 + (i % 6) * 76, y = 50 + Math.floor(i / 6) * 100;
+      var col = fieldMode === 'a' ? '#F28CA8' : COLORS[i % COLORS.length];
+      var dead = sick && (fieldMode === 'a' || !RES[i]);
+      s += pot(x, y, col, '#E8A33A', dead);
+    }
+    $('fieldStage').innerHTML = '<svg viewBox="0 0 460 210" role="img" aria-label="12 盆植物">' + s + '</svg>';
+  }
+  UNIT.seg($('fieldSeg'), function(v){ fieldMode = v; sick = false; drawField(); $('fieldFb').textContent = ''; });
+  $('sickBtn').addEventListener('click', function(){
+    sick = true; drawField(); B1.sound.play('ng');
+    var left = fieldMode === 'a' ? 0 : RES.filter(function(x){ return x; }).length;
+    $('fieldFb').className = 'fb ' + (left ? 'ok' : 'ng');
+    $('fieldFb').textContent = fieldMode === 'a' ? '✕ 12 盆全部生病了！遺傳物質都相同，對病害的抵抗力也一樣。（示意）' : '○ 有 ' + left + ' 盆撐過去了！有性生殖的子代各有差異，比較能適應環境改變。（示意）';
+    B1.record('1-2-c6', true, '', 'field-' + fieldMode, 'page'); B1.rewardOnce('field-' + fieldMode, 1, '病害模擬');
+  });
+  $('resetBtn').addEventListener('click', function(){ sick = false; drawField(); $('fieldFb').textContent = ''; });
+  UNIT.classify($('proBox'), [
+    { t:'繁殖速度快', bin:'pro' }, { t:'能保留親代的優良性狀', bin:'pro' }, { t:'只要一個親代就能繁殖', bin:'pro' },
+    { t:'子代之間缺少差異', bin:'con' }, { t:'環境改變時可能一起受害', bin:'con' }, { t:'病害容易在整片植株間擴散', bin:'con' }
+  ], [{ id:'pro', name:'優點' }, { id:'con', name:'缺點' }], function(miss){
+    B1.rewardOnce('pro-1-2', 3, '優缺點分類完成'); B1.record('1-2-c6', miss === 0, miss ? 'M15' : '', 'pro-sort', 'page');
+  });
+})();
+</script>
+</body>
+</html>
