@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>修補小舖｜我的迷思分析｜下冊第1章 新生命的誕生</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://batyunching.github.io/bio/js/account.js" data-chapter="b2ch1" data-prefix="b2ch1."></script>
+<style>
+.myth{ display:grid; grid-template-columns:90px 1fr auto; gap:16px; align-items:center; }
+.myth + .myth{ margin-top:18px; }
+.myth .t{ color:var(--ng); font-weight:700; font-size:1.05rem; }
+.myth .r{ color:var(--ok); font-weight:700; }
+.myth .n{ text-align:center; font-size:.85rem; color:var(--dim); } .myth .n b{ display:block; font:700 1.6rem var(--title); color:var(--u4d); }
+.myth.mended{ background:#F3FBF2; }
+@media (max-width:700px){ .myth{ grid-template-columns:70px 1fr; } .myth .n{ grid-column:1 / -1; } }
+.mgrid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:10px; }
+.mc{ display:block; background:#fff; border-radius:12px; padding:8px 12px; text-decoration:none; color:var(--ink); box-shadow:0 0 0 2px #E6D4B4; border-left:10px solid var(--k); }
+.mc small{ color:var(--dim); } .mc b{ float:right; }
+.amyth{ padding:6px 0; border-bottom:2px dashed #EADBC0; }
+
+</style>
+</head>
+<body data-page="analysis" data-root="./">
+<main class="wrap unit-4">
+  <div class="paper tape mt">
+    <div class="unit-hero" style="grid-template-columns:auto 1fr">
+      <div id="heroIc"></div>
+      <div>
+        <span class="code">修補小舖｜我的迷思分析</span>
+        <h1>把破洞縫起來</h1>
+        <div id="intro"></div>
+      </div>
+    </div>
+  </div>
+  <h2 class="mt" style="margin-top:26px">🧵 我的迷思（依答錯次數排序）</h2>
+  <div id="myList"></div>
+  <h2 class="mt" style="margin-top:26px">📊 22 個任務的掌握度</h2>
+  <p class="dim" style="margin-top:-6px">綠色：答對率 80% 以上；黃色：50～79%；紅色：未滿 50%；灰色：還沒作答。點任務名稱可以回去複習。</p>
+  <div class="mgrid" id="mGrid"></div>
+  <details class="paper mt"><summary style="font-weight:700;cursor:pointer">📚 看全部 25 個常見迷思</summary><div id="allMyths" class="mt"></div></details>
+</main>
+
+<script src="js/clay.js"></script>
+<script src="js/common.js"></script>
+<script src="data/selfcheck.js"></script>
+<script src="data/questions.js"></script>
+<script src="data/myths.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $ = B1.$;
+  CLAY.ensureDefs();
+  $('heroIc').innerHTML = CLAY.svg('sewing', 150, { cls:'wobble' });
+  B1.talk($('intro'), [
+    { who:'小泡泡', mood:'oops', t:'我的黏土身體破了好幾個洞…每個洞都是一個答錯時掉進去的「迷思」。' },
+    { who:'波吉博士', t:'讀完破解卡，再連續答對 2 題，就能把破洞縫好！縫好第一個，可以得到「修補達人」徽章。' }
+  ]);
+  var ALL = {};
+  Object.keys(SELFCHECK).forEach(function(c){ SELFCHECK[c].forEach(function(q, i){ ALL[c + '-s' + i] = { id:c + '-s' + i, c:c, q:q.q, o:q.o, a:q.a, e:q.e, m:q.m || {} }; }); });
+  QUESTIONS.forEach(function(q){ ALL[q.id] = q; });
+  var NAME = {}; B1.CONCEPTS.forEach(function(c){ NAME[c.id] = c.t; });
+  function render(){
+    var ans = B1.store.get('answers', []), cnt = {}, mended = B1.store.get('mended', []);
+    ans.forEach(function(a){ if(a.m && MYTHS[a.m]) cnt[a.m] = (cnt[a.m] || 0) + 1; });
+    var keys = Object.keys(cnt).sort(function(a, b){ return cnt[b] - cnt[a]; });
+    $('myList').innerHTML = keys.length ? keys.map(function(k){ var M = MYTHS[k], u = B1.unitOf(M.c), U = B1.UNITS[u], done = mended.indexOf(k) >= 0;
+      return '<div class="paper myth' + (done ? ' mended' : '') + '"><div>' + CLAY.svg('pao', 80, { mood:done ? 'wow' : 'oops', cls:'blink' }) + '</div><div><div class="t">✕ ' + M.t + '</div><div class="r">○ ' + M.fix + '</div><div style="font-size:.85rem;margin-top:4px">' + u + ' ' + NAME[M.c] + '　<a href="' + U.page + '#' + M.c + '">回去複習 ↗</a></div>' +
+        '<div class="btns mt">' + (done ? '<span style="color:var(--ok);font-weight:700">🧵 已經縫好了</span>' : '<button class="btn small" data-mend="' + k + '">🧵 縫補這個洞（答對 2 題）</button>') + '</div><div id="mend-' + k + '"></div></div><div class="n"><b>' + cnt[k] + '</b>次掉進去</div></div>'; }).join('')
+      : '<div class="paper" style="text-align:center">' + CLAY.svg('pao', 100, { mood:'wow', cls:'blink hop' }) + '<p style="font-weight:700">目前沒有發現迷思！去任務、挑戰塔多做幾題，這裡會幫你找出容易搞混的地方。</p></div>';
+    $('myList').querySelectorAll('[data-mend]').forEach(function(b){ b.addEventListener('click', function(){ mend(b.getAttribute('data-mend')); }); });
+    var mast = B1.store.get('mastery', {});
+    $('mGrid').innerHTML = B1.CONCEPTS.map(function(c){ var m = mast[c.id], p = m && m.n ? m.ok / m.n : null, k = p == null ? '#D8CDBA' : p >= .8 ? '#6CC07A' : p >= .5 ? '#F7C548' : '#E86A5C';
+      return '<a class="mc" style="--k:' + k + '" href="' + B1.UNITS[c.unit].page + '#' + c.id + '"><small>' + c.id.replace('-c', ' 任務') + '</small><b>' + (p == null ? '—' : Math.round(p * 100) + '%') + '</b><br>' + c.t + '</a>'; }).join('');
+    $('allMyths').innerHTML = Object.keys(MYTHS).map(function(k){ return '<div class="amyth"><b style="color:var(--ng)">✕ ' + MYTHS[k].t + '</b><br><span style="color:var(--ok)">○ ' + MYTHS[k].fix + '</span></div>'; }).join('');
+  }
+  function mend(k){
+    var M = MYTHS[k], box = $('mend-' + k);
+    var pool = Object.keys(ALL).map(function(id){ return ALL[id]; }).filter(function(q){ return q.m && Object.keys(q.m).some(function(i){ return q.m[i] === k; }); });
+    if(pool.length < 2) pool = pool.concat(Object.keys(ALL).map(function(id){ return ALL[id]; }).filter(function(q){ return q.c === M.c && pool.indexOf(q) < 0; }));
+    var qs = B1.shuffle(pool).slice(0, 2), i = 0;
+    function ask(){
+      if(i >= 2){ var l = B1.store.get('mended', []); if(l.indexOf(k) < 0){ l.push(k); B1.store.set('mended', l); } B1.sound.play('win'); B1.maker.add(10, '縫好一個迷思'); B1.badges.add('mender', '修補達人'); render(); return; }
+      var q = qs[i], order = B1.shuffle(q.o.map(function(_, n){ return n; }));
+      box.innerHTML = '<p style="font-weight:700;margin:.8em 0 .3em">第 ' + (i + 1) + ' / 2 針：' + q.q + '</p><ul class="opts">' + order.map(function(n){ return '<li><button type="button" data-k="' + n + '">' + q.o[n] + '</button></li>'; }).join('') + '</ul><div class="fb"></div>';
+      var done = false;
+      box.querySelectorAll('[data-k]').forEach(function(b){ b.addEventListener('click', function(){
+        if(done) return; done = true; var n = Number(b.getAttribute('data-k')), ok = n === q.a, fb = box.querySelector('.fb');
+        b.classList.add(ok ? 'ok' : 'ng'); B1.record(q.c, ok, ok ? '' : (q.m && q.m[n]) || '', q.id, 'mend'); B1.sound.play(ok ? 'ok' : 'ng');
+        if(ok){ fb.className = 'fb ok'; fb.textContent = '○ 縫好一針！'; i++; setTimeout(ask, 900); }
+        else { fb.className = 'fb ng'; fb.innerHTML = '✕ 線斷了… ' + q.e + '<br><button class="btn small mt" type="button">重新縫</button>'; fb.querySelector('button').addEventListener('click', function(){ i = 0; qs = B1.shuffle(pool).slice(0, 2); ask(); }); }
+      }); });
+    }
+    ask();
+  }
+  render();
+  if(window.BIO_ACCOUNT && BIO_ACCOUNT.ready) BIO_ACCOUNT.ready.then(function(){ setTimeout(render, 300); }, function(){});
+
+})();
+</script>
+</body>
+</html>

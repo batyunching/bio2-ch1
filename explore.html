@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生命旅程卷軸｜科學漫遊｜下冊第1章 新生命的誕生</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://batyunching.github.io/bio/js/account.js" data-chapter="b2ch1" data-prefix="b2ch1."></script>
+<style>
+.scroll-box{ position:relative; display:flex; align-items:stretch; margin-top:10px; }
+.roller{ flex:none; width:26px; border-radius:14px; background:linear-gradient(90deg, #A0703E, #D9A066 45%, #8C6239); box-shadow:0 5px 0 rgba(74,52,38,.2); }
+.scroll-in{ flex:1; display:flex; gap:18px; overflow-x:auto; padding:22px 18px 26px; background:#FFF4DA; scroll-snap-type:x mandatory;
+  background-image:repeating-linear-gradient(0deg, transparent 0 34px, rgba(201,155,98,.18) 34px 36px); box-shadow:inset 0 0 0 2px #EADBC0; }
+.ev{ flex:none; width:240px; scroll-snap-align:start; background:#fff; border-radius:16px; padding:12px 14px; box-shadow:var(--shadow); transform:rotate(var(--r)); position:relative; }
+.ev:nth-child(odd){ --r:-1deg; } .ev:nth-child(even){ --r:1deg; }
+.ev .yr{ font:700 1.6rem var(--title); color:var(--u2d); }
+.ev .pp{ text-align:center; margin:4px 0; }
+.ev h3{ font-size:1.02rem; margin:.2em 0; }
+.ev p{ font-size:.9rem; margin:.2em 0; }
+.ev .tag{ display:inline-block; background:#FBE3E0; color:var(--u2d); font-weight:700; font-size:.75rem; padding:2px 8px; border-radius:999px; }
+
+</style>
+</head>
+<body data-page="explore" data-root="./">
+<main class="wrap unit-2">
+  <div class="paper tape mt">
+    <div class="unit-hero" style="grid-template-columns:auto 1fr">
+      <div id="heroIc"></div>
+      <div>
+        <span class="code">生命旅程卷軸｜科學漫遊</span>
+        <h1>從一小塊組織到一整片花海</h1>
+        <div id="intro"></div>
+      </div>
+    </div>
+  </div>
+  <h2 class="mt" style="margin-top:26px">📜 拉開卷軸（左右滑動）</h2>
+  <div class="scroll-box">
+    <div class="roller l"></div>
+    <div class="scroll-in" id="scrollIn"></div>
+    <div class="roller r"></div>
+  </div>
+  <div class="grid2 mt" style="margin-top:26px">
+    <div class="paper">
+      <h3>🧶 挑戰 1：把事件排回正確的年代</h3>
+      <p class="dim" style="margin-top:0">由最早排到最晚（拖曳、點兩下交換，或按 ▲▼）。</p>
+      <ul class="sortlist" id="histList"></ul>
+      <div class="btns"><button class="btn small" id="histCheck">檢查順序</button><span class="fb" id="histFb" aria-live="polite"></span></div>
+    </div>
+    <div class="paper">
+      <h3>🧶 挑戰 2：有性還是無性？</h3>
+      <p class="dim" style="margin-top:0">這些新生命是怎麼來的？先點卡片，再點籃子。</p>
+      <div id="sexBox"></div>
+    </div>
+  </div>
+  <div class="paper mt keybox" style="margin-top:22px">組織培養和複製動物都不需要精子和卵結合，產生的個體和提供細胞的親代遺傳物質相同，屬於<b>無性生殖</b>。想培育新品種時，則要靠<b>有性生殖</b>（授粉、受精）讓子代出現新的組合。</div>
+</main>
+
+<script src="js/clay.js"></script>
+<script src="js/clay-b1.js"></script>
+<script src="js/common.js"></script>
+<script src="js/unit.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $ = B1.$, C = CLAY.h.C;
+  CLAY.ensureDefs();
+  $('heroIc').innerHTML = CLAY.svg('scroll', 150, { cls:'wobble' });
+  B1.talk($('intro'), [
+    { who:'波吉博士', t:'1-2 學過組織培養和複製羊。科學家花了將近一百年，才從「一個植物細胞能不能長成一棵植物」走到今天的蘭花產業。' },
+    { who:'小泡泡', mood:'wow', t:'卷軸上有 8 張卡片。看完再挑戰排年代，就能得到「卷軸學者」徽章！' }
+  ]);
+  function pic(k){
+    var s = '';
+    if(k === 'flask' || k === 'carrot' || k === 'orchidF'){
+      s = '<path d="M48 14 h24 v26 l22 44 q4 10 -8 10 h-52 q-12 0 -8 -10 l22 -44z" fill="#EEF7FD" stroke="#9CC8E4" stroke-width="3"/>' + C('rect', { x:30, y:72, width:60, height:20, rx:6 }, '#F7E6A8');
+      if(k === 'carrot') s += '<path d="M60 72 V56" stroke="#4FA35F" stroke-width="3"/>' + C('ellipse', { cx:53, cy:54, rx:7, ry:4 }, '#5DB36B') + C('ellipse', { cx:67, cy:52, rx:7, ry:4 }, '#5DB36B') + C('path', { d:'M96 30 l14 -4 l-8 28z' }, '#F29A4A');
+      if(k === 'orchidF') for(var i = 0; i < 3; i++) s += '<path d="M' + (46 + i * 14) + ' 72 V60" stroke="#4FA35F" stroke-width="3"/>' + C('ellipse', { cx:46 + i * 14, cy:58, rx:6, ry:3.5 }, '#5DB36B');
+    } else if(k === 'sheep'){
+      for(var j = 0; j < 7; j++) s += C('circle', { cx:36 + (j % 4) * 16, cy:46 + Math.floor(j / 4) * 14, r:12 }, '#FFFDF7');
+      s += C('ellipse', { cx:94, cy:48, rx:12, ry:10 }, '#F3E1C8') + '<circle cx="97" cy="46" r="2" fill="#2B1D14"/>' + '<rect x="40" y="70" width="6" height="18" rx="3" fill="#4A3426"/><rect x="74" y="70" width="6" height="18" rx="3" fill="#4A3426"/>';
+    } else if(k === 'monkey'){
+      [40, 82].forEach(function(x){ s += C('circle', { cx:x, cy:54, r:18 }, '#B98A5E') + C('ellipse', { cx:x, cy:58, rx:11, ry:9 }, '#F3D9B8') + '<circle cx="' + (x - 4) + '" cy="53" r="2" fill="#2B1D14"/><circle cx="' + (x + 4) + '" cy="53" r="2" fill="#2B1D14"/>'; });
+    } else if(k === 'orchid'){
+      s = '<path d="M60 92 Q58 60 70 30" stroke="#4FA35F" stroke-width="4" fill="none"/>' + C('ellipse', { cx:44, cy:88, rx:22, ry:7 }, '#3F9A55') + C('ellipse', { cx:78, cy:88, rx:22, ry:7 }, '#3F9A55');
+      [[70, 30], [58, 48], [76, 60]].forEach(function(p){ s += C('ellipse', { cx:p[0] - 10, cy:p[1], rx:10, ry:8 }, '#F7D7E6') + C('ellipse', { cx:p[0] + 10, cy:p[1], rx:10, ry:8 }, '#F7D7E6') + C('ellipse', { cx:p[0], cy:p[1] + 4, rx:5, ry:6 }, '#D9668A'); });
+    } else if(k === 'banana'){
+      s = '<rect x="54" y="40" width="12" height="54" rx="5" fill="#8BB65A"/>' + C('path', { d:'M60 42 Q20 30 14 54 Q34 40 60 48z' }, '#5DB36B') + C('path', { d:'M60 42 Q100 26 108 50 Q86 38 60 48z' }, '#5DB36B') + C('rect', { x:36, y:84, width:48, height:12, rx:4 }, '#C97B4A');
+    }
+    return '<svg viewBox="0 0 120 100" width="120" height="100" aria-hidden="true">' + s + '</svg>';
+  }
+  var EV = [
+    { y:1902, who:'哈伯蘭特', c:'德國植物學家', t:'提出植物細胞培養的構想', d:'他認為植物的每個細胞都可能具有長成完整植株的能力，嘗試把植物細胞放在培養液中培養。', tag:'構想誕生', sp:'flask' },
+    { y:1958, who:'史都華', c:'美國植物學家', t:'胡蘿蔔細胞長成完整植株', d:'他把胡蘿蔔根部的細胞放在培養液中培養，成功長出完整的新植株，證明一個植物細胞可以發育成植物。', tag:'證明可行', sp:'carrot' },
+    { y:1960, who:'莫瑞爾', c:'法國科學家', t:'用莖頂培養大量繁殖蘭花', d:'他切取蘭花莖頂的一小塊組織培養，得到大量性狀相同的蘭花苗，開啟蘭花的組織培養產業。', tag:'蘭花量產', sp:'orchidF' },
+    { y:1996, who:'桃莉羊', c:'英國蘇格蘭的研究團隊', t:'第一隻由成年體細胞複製的哺乳動物', d:'科學家把成年羊的體細胞核移入去核的卵中培育，生出複製羊「桃莉」。牠的遺傳物質和提供細胞核的羊相同，不經精卵結合，屬於無性生殖。', tag:'複製動物', sp:'sheep' },
+    { y:2018, who:'中中與華華', c:'中國的研究團隊', t:'公布複製獼猴', d:'研究團隊以類似複製桃莉的方法，培育出兩隻複製獼猴，是第一批用體細胞複製成功的靈長類動物。', tag:'複製靈長類', sp:'monkey' }
+  ];
+  var MORE = [
+    { who:'台灣蝴蝶蘭', c:'今天的台灣', d:'台灣利用組織培養大量生產性狀整齊的蝴蝶蘭苗，再搭配溫室栽培，蝴蝶蘭成為重要的外銷花卉。', tag:'蘭花產業', sp:'orchid' },
+    { who:'香蕉組培苗', c:'今天的台灣', d:'香蕉不靠種子繁殖。農業研究單位用組織培養生產健康的香蕉苗，可以減少種苗帶病，但大片同樣的植株也要小心病害一起擴散。', tag:'健康種苗', sp:'banana' },
+    { who:'新品種怎麼來？', c:'育種家的工作', d:'組織培養只能複製原本的花。想要新的花色，育種家要讓兩種蘭花人工授粉，從種子長出的子代中挑出新組合，這是有性生殖。', tag:'有性生殖', sp:'orchid' }
+  ];
+  $('scrollIn').innerHTML = EV.map(function(e){ return '<article class="ev"><div class="yr">西元 ' + e.y + ' 年</div><div class="pp">' + pic(e.sp) + '</div><span class="tag">' + e.tag + '</span><h3>' + e.who + '<span class="dim" style="font-size:.8rem">（' + e.c + '）</span></h3><p>' + e.d + '</p></article>'; }).join('') +
+    MORE.map(function(e){ return '<article class="ev"><div class="yr">今天</div><div class="pp">' + pic(e.sp) + '</div><span class="tag">' + e.tag + '</span><h3>' + e.who + '<span class="dim" style="font-size:.8rem">（' + e.c + '）</span></h3><p>' + e.d + '</p></article>'; }).join('');
+  var KEY = EV.map(function(e){ return e.y + e.t; });
+  UNIT.sortItems($('histList'), EV.map(function(e){ return { key:e.y + e.t, html:e.who + '：' + e.t }; }));
+  UNIT.sortable($('histList'), function(){ $('histFb').textContent = ''; });
+  $('histCheck').addEventListener('click', function(){
+    if(UNIT.checkOrder($('histList'), KEY, $('histFb'), '1-2-c5', 'hist-sort', '從一個想法到複製動物，排得一點都沒錯！')){ B1.badges.add('history', '卷軸學者'); }
+  });
+  UNIT.classify($('sexBox'), [
+    { t:'組織培養的蝴蝶蘭苗', bin:'a' }, { t:'複製羊桃莉', bin:'a' }, { t:'香蕉組培苗', bin:'a' },
+    { t:'兩種蘭花人工授粉後的種子苗', bin:'s' }, { t:'青蛙卵孵出的蝌蚪', bin:'s' }
+  ], [{ id:'a', name:'無性生殖' }, { id:'s', name:'有性生殖' }], function(miss){
+    B1.rewardOnce('sex-explore', 3, '有性無性分類完成'); B1.record('1-2-c5', miss === 0, miss ? 'M10' : '', 'explore-sort', 'page');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自然觀察工作台｜實驗 1-1～1-3｜下冊第1章 新生命的誕生</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://batyunching.github.io/bio/js/account.js" data-chapter="b2ch1" data-prefix="b2ch1."></script>
+<style>
+.stamps{ display:flex; gap:8px; margin-top:6px; }
+.stamps .st{ width:70px; text-align:center; font-size:.72rem; font-weight:700; }
+.stamps .st .c{ width:62px; height:62px; margin:0 auto 2px; border-radius:50%; display:grid; place-items:center; font:700 1.1rem var(--title); color:#fff; border:3px dashed rgba(255,255,255,.8); outline:3px solid currentColor; }
+.stamps .st.off .c{ filter:grayscale(1); opacity:.35; }
+.disc{ margin-bottom:12px; } .disc p{ margin:.2em 0; font-weight:700; }
+.disc .opts{ grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); }
+.daybar{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:center; font-weight:700; }
+.daybar input{ flex:1; min-width:200px; max-width:420px; accent-color:var(--ud); height:30px; }
+.log{ width:100%; } .log td:first-child{ white-space:nowrap; font-weight:700; }
+.peel{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+.sheet{ display:flex; flex-wrap:wrap; gap:10px; min-height:70px; background:#FFFDF7; border-radius:14px; padding:10px; box-shadow:inset 0 0 0 2px #EADBC0; }
+.sheet .it{ text-align:center; font-size:.85rem; font-weight:700; }
+@media (max-width:700px){ .unit-hero.labhero{ grid-template-columns:auto 1fr !important; } .unit-hero.labhero > div:last-child{ grid-column:1 / -1; } }
+</style>
+</head>
+<body data-page="lab" data-root="./">
+<main class="wrap unit-2">
+  <div class="paper tape mt">
+    <div class="unit-hero labhero" style="grid-template-columns:auto 1fr 240px">
+      <div id="heroIc"></div>
+      <div>
+        <span class="code">自然觀察工作台｜課本 p.19、28、31</span>
+        <h1>動手做實驗</h1>
+        <div id="intro"></div>
+      </div>
+      <div>
+        <b>實驗印章</b>
+        <div class="stamps" id="stamps"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="seg mt" id="labTab" style="margin-top:22px"><button data-v="a" aria-pressed="true">🌱 實驗 1-1 植物營養器官的繁殖</button><button data-v="b">🌸 實驗 1-2 探索花的構造</button><button data-v="c">🥚 實驗 1-3 觀察卵細胞</button></div>
+
+  <!-- 實驗 1-1 -->
+  <section id="labA" class="quest" style="--u:var(--u2);--ud:var(--u2d)">
+    <div class="q-head"><span class="no">實驗 1-1</span><h2>植物營養器官的繁殖：觀察日誌</h2></div>
+    <div class="q-body">
+      <p>選一種材料種下去，拉動「天數」滑桿，看看幾天後長出什麼。每種材料至少記錄 <b>3 天</b>（其中一天要在第 14 天以後），完成觀察日誌。</p>
+      <div class="keybox">🧶 實驗小提醒：材料放在<b>有散射光、通風</b>的地方，保持土壤或水<b>溼潤</b>，但不要積水。（生長天數為示意，會因季節、溫度而不同）</div>
+      <div class="seg" id="matSeg"><button data-v="leaf" aria-pressed="true">落地生根的葉</button><button data-v="potato">馬鈴薯（有芽眼）</button><button data-v="sweet">甘薯</button><button data-v="pothos">黃金葛枝條（插水）</button></div>
+      <div class="cellstage mt" id="growStage"></div>
+      <div class="daybar mt"><span>第 <span id="dayN">0</span> 天</span><input type="range" id="daySl" min="0" max="21" value="0" aria-label="觀察天數"><button class="btn small" id="logBtn">📝 記錄今天</button></div>
+      <p class="cap" id="growCap"></p>
+      <table class="tbl log"><thead><tr><th>材料</th><th>天數</th><th>觀察到的變化</th></tr></thead><tbody id="logBody"><tr><td colspan="3" class="dim">還沒有紀錄</td></tr></tbody></table>
+      <div class="paper mt" style="background:#FBF4E4">
+        <h3>💬 問題與討論</h3>
+        <div id="discA"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 實驗 1-2 -->
+  <section id="labB" class="quest" hidden style="--u:var(--u4);--ud:var(--u4d)">
+    <div class="q-head"><span class="no">實驗 1-2</span><h2>探索花的構造：一層層拆開</h2></div>
+    <div class="q-body">
+      <p>用鑷子<b>由外而內</b>，把花的構造一層一層拆下來，貼在標本紙上。點下面的按鈕選擇「現在最外層」的構造。全部拆完後，再用刀片縱切子房，用放大鏡看看裡面。</p>
+      <div class="cellstage" id="flowerTop"></div>
+      <div class="peel mt" id="peelBtns"></div>
+      <div class="fb" id="peelFb" aria-live="polite" style="text-align:center"></div>
+      <h3 class="mt">📄 我的標本紙</h3>
+      <div class="sheet" id="sheet"></div>
+      <div id="ovaryBox" hidden>
+        <h3 class="mt">🔍 縱切子房</h3>
+        <div class="cellstage" id="ovaryStage"></div>
+        <p class="cap">子房裡一顆顆的小粒是<b>胚珠</b>，受精後會發育成種子。</p>
+      </div>
+      <div class="paper mt" style="background:#FBF4E4">
+        <h3>💬 問題與討論</h3>
+        <div id="discB"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 實驗 1-3 -->
+  <section id="labC" class="quest" hidden style="--u:var(--u3);--ud:var(--u3d)">
+    <div class="q-head"><span class="no">實驗 1-3</span><h2>觀察卵細胞：虛擬打蛋</h2></div>
+    <div class="q-body">
+      <p>雞蛋是鳥類的卵。先觀察蛋殼，再把蛋輕輕敲開倒進培養皿，找出各部位。想一想：整顆雞蛋都是一個細胞嗎？</p>
+      <div class="cellstage" id="eggStage"></div>
+      <div class="btns mt" style="justify-content:center"><button class="btn small" id="crackBtn">🥄 輕敲蛋殼、倒進培養皿</button><button class="btn small ghost" id="eggReset">↺ 換一顆蛋</button></div>
+      <div id="eggParts" hidden>
+        <div class="keybox mt">🧶 配對：先點圖上的編號，再點它的名稱與功能。</div>
+        <div class="cellgrid" id="eggGrid"></div>
+        <div class="fnchips" id="eggChips"></div>
+        <div class="fb" id="eggFb" aria-live="polite"></div>
+      </div>
+      <div class="keybox mt">🔎 <b>重點</b>：雞蛋的<b>卵細胞</b>是<b>卵黃</b>（含表面的<b>胚盤</b>），外面包著卵黃膜。胚盤是細胞核所在的地方，受精後會發育成胚胎；卵白、卵殼膜和卵殼是卵細胞外面的保護構造。</div>
+      <div class="paper mt" style="background:#FBF4E4">
+        <h3>💬 問題與討論</h3>
+        <div id="discC"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="js/clay.js"></script>
+<script src="js/clay-b1.js"></script>
+<script src="js/common.js"></script>
+<script src="data/myths.js"></script>
+<script src="js/unit.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $ = B1.$, C = CLAY.h.C;
+  CLAY.ensureDefs();
+  $('heroIc').innerHTML = CLAY.svg('lab', 150, { cls:'wobble' });
+  B1.talk($('intro'), [
+    { who:'波吉博士', t:'歡迎來到自然觀察工作台！這裡有課本的三個實驗，完成會得到實驗印章。' },
+    { who:'小泡泡', mood:'wow', t:'三個印章都蓋滿，就能得到「觀察達人」徽章！真正動手做之前，可以先在這裡預習。' }
+  ]);
+  var STAMP = B1.store.get('labStamps', {});
+  var STN = [['a', '1-1', '#6CC07A'], ['b', '1-2', '#F29A4A'], ['c', '1-3', '#5AB4E5']];
+  function paintStamps(){ $('stamps').innerHTML = STN.map(function(s){ return '<div class="st' + (STAMP[s[0]] ? '' : ' off') + '" style="color:' + s[2] + '"><div class="c" style="background:' + s[2] + '">' + s[1] + '</div>' + (STAMP[s[0]] ? '已完成' : '未完成') + '</div>'; }).join(''); }
+  function stamp(k, name){
+    if(STAMP[k]) return; STAMP[k] = 1; B1.store.set('labStamps', STAMP); paintStamps(); B1.sound.play('win');
+    B1.maker.add(15, name + ' 完成'); B1.toast('蓋上實驗印章：' + name);
+    if(STAMP.a && STAMP.b && STAMP.c) B1.badges.add('lab', '觀察達人');
+  }
+  paintStamps();
+  UNIT.seg($('labTab'), function(v){ ['a', 'b', 'c'].forEach(function(k){ $('lab' + k.toUpperCase()).hidden = k !== v; }); });
+
+  /* 問題與討論：[{q, o:[正確,…], e, c, m}]，全部答對才算完成 */
+  function disc(el, list, onAll){
+    var right = {};
+    el.innerHTML = list.map(function(q, i){ var order = B1.shuffle(q.o.map(function(_, k){ return k; })); return '<div class="disc"><p>' + (i + 1) + '. ' + q.q + '</p><ul class="opts">' + order.map(function(k){ return '<li><button type="button" data-i="' + i + '" data-k="' + k + '">' + q.o[k] + '</button></li>'; }).join('') + '</ul><div class="fb" data-f="' + i + '"></div></div>'; }).join('');
+    el.querySelectorAll('button[data-k]').forEach(function(b){ b.addEventListener('click', function(){
+      var i = Number(b.getAttribute('data-i')), k = Number(b.getAttribute('data-k')), q = list[i], fb = el.querySelector('[data-f="' + i + '"]');
+      if(right[i]) return;
+      var ok = k === 0;
+      el.querySelectorAll('[data-i="' + i + '"]').forEach(function(x){ x.classList.remove('ok', 'ng'); });
+      b.classList.add(ok ? 'ok' : 'ng');
+      fb.className = 'fb ' + (ok ? 'ok' : 'ng'); fb.textContent = ok ? '○ ' + q.e : '✕ 再想想。'; B1.sound.play(ok ? 'ok' : 'ng');
+      B1.record(q.c, ok, (!ok && q.m) ? q.m[k] || '' : '', 'lab-' + q.c + '-' + i, 'lab');
+      if(ok){ right[i] = 1; if(Object.keys(right).length === list.length && onAll) onAll(); }
+    }); });
+  }
+
+  /* ================= 實驗 1-1：營養器官繁殖觀察日誌 ================= */
+  var MAT = {
+    leaf:{ name:'落地生根的葉', organ:'葉', steps:[[0, '葉片平放在溼潤的土上'], [4, '葉緣缺刻處冒出小小的白色根'], [9, '葉緣長出小芽'], [15, '葉緣長出好幾株有根有葉的小植株']] },
+    potato:{ name:'馬鈴薯', organ:'莖', steps:[[0, '帶芽眼的馬鈴薯塊埋進土裡'], [6, '芽眼長出白色的芽'], [12, '芽長出土面，變成綠色的莖和葉'], [18, '長成一株有根、莖、葉的新植株']] },
+    sweet:{ name:'甘薯', organ:'根', steps:[[0, '甘薯一半泡在水裡'], [5, '表面冒出細細的鬚根'], [10, '上端長出紫紅色的嫩芽'], [16, '長出許多藤蔓和葉子']] },
+    pothos:{ name:'黃金葛枝條', organ:'莖', steps:[[0, '剪下一段帶節的枝條插在水中'], [5, '節的地方冒出小小的根點'], [11, '長出好幾條白色的根'], [17, '根變長、長出新葉，可以移到盆裡種']] }
+  };
+  var mat = 'leaf', day = 0, LOG = [];
+  function stage(m, d){ var st = MAT[m].steps, k = 0; for(var i = 0; i < st.length; i++) if(d >= st[i][0]) k = i; return k; }
+  function soil(){ return C('rect', { x:60, y:150, width:340, height:46, rx:12 }, '#8C6A52') + '<rect x="60" y="150" width="340" height="10" rx="5" fill="#A0806A"/>'; }
+  function water(){ return '<rect x="150" y="96" width="160" height="104" rx="18" fill="#EEF7FD" stroke="#9CC8E4" stroke-width="4"/><rect x="154" y="140" width="152" height="56" rx="14" fill="#BFE0F5" opacity=".8"/>'; }
+  function sprout(x, y, h, n){ var s = '<path d="M' + x + ' ' + y + ' V' + (y - h) + '" stroke="#5DB36B" stroke-width="4"/>'; for(var i = 0; i < n; i++){ var yy = y - h + 8 + i * 12, dx = i % 2 ? 1 : -1; s += C('ellipse', { cx:x + dx * 11, cy:yy, rx:11, ry:6 }, '#5DB36B'); } return s; }
+  function rootsAt(x, y, n, len, col){ var s = ''; for(var i = 0; i < n; i++) s += '<path d="M' + x + ' ' + y + ' q' + ((i - (n - 1) / 2) * 8) + ' ' + (len / 2) + ' ' + ((i - (n - 1) / 2) * 12) + ' ' + len + '" stroke="' + (col || '#F3EAD8') + '" stroke-width="2.5" fill="none"/>'; return s; }
+  function drawGrow(){
+    var k = stage(mat, day), s = '';
+    if(mat === 'leaf'){
+      s = soil() + C('path', { d:'M120 150 Q230 100 340 150 Q230 166 120 150Z' }, '#5DB36B') + '<path d="M130 150 Q230 128 330 150" stroke="#3F9A55" stroke-width="2" fill="none"/>';
+      var notch = [150, 190, 230, 270, 310];
+      notch.forEach(function(x, i){
+        if(k >= 1) s += rootsAt(x, 146, 2, 10 + k * 4);
+        if(k >= 2) s += sprout(x, 140, 8 + (k - 2) * 18, k >= 3 ? 2 : 1);
+      });
+    } else if(mat === 'potato'){
+      s = soil() + C('ellipse', { cx:230, cy:176, rx:60, ry:22 }, '#E7C98E') + '<circle cx="214" cy="168" r="3.5" fill="#7A5530"/><circle cx="250" cy="172" r="3.5" fill="#7A5530"/>';
+      if(k >= 1) s += '<path d="M214 166 q-2 -10 2 -' + (k >= 2 ? 20 : 12) + '" stroke="' + (k >= 2 ? '#5DB36B' : '#F3EAD8') + '" stroke-width="4" fill="none"/>';
+      if(k >= 2) s += sprout(216, 146, k >= 3 ? 80 : 36, k >= 3 ? 5 : 2) + (k >= 3 ? rootsAt(244, 192, 4, 8) : '');
+    } else if(mat === 'sweet'){
+      s = water() + C('path', { d:'M200 190 Q170 140 210 100 Q250 80 262 120 Q270 170 230 196Z' }, '#B0507A');
+      if(k >= 1) s += rootsAt(218, 186, 5, 6 + k * 3);
+      if(k >= 2){ s += '<path d="M236 92 q-6 -' + (k >= 3 ? 46 : 18) + ' 10 -' + (k >= 3 ? 56 : 24) + '" stroke="' + (k >= 3 ? '#5DB36B' : '#C9578A') + '" stroke-width="4" fill="none"/>'; if(k >= 3){ s += C('ellipse', { cx:262, cy:46, rx:14, ry:9 }, '#5DB36B') + C('ellipse', { cx:224, cy:58, rx:14, ry:9 }, '#5DB36B') + '<path d="M232 96 q-40 -10 -60 -40" stroke="#5DB36B" stroke-width="3" fill="none"/>' + C('ellipse', { cx:170, cy:54, rx:12, ry:8 }, '#5DB36B'); } }
+    } else {
+      s = water() + '<path d="M230 186 V60" stroke="#8BB65A" stroke-width="6"/>' + C('ellipse', { cx:206, cy:72, rx:22, ry:13 }, '#E3D36B') + C('ellipse', { cx:252, cy:60, rx:22, ry:13 }, '#9AC85A') + '<circle cx="230" cy="168" r="4" fill="#6E8F3A"/>';
+      if(k >= 1) s += rootsAt(230, 168, k >= 2 ? 5 : 2, k >= 3 ? 28 : k >= 2 ? 22 : 6);
+      if(k >= 3) s += C('ellipse', { cx:244, cy:40, rx:14, ry:9 }, '#9AC85A');
+    }
+    $('growStage').innerHTML = '<svg viewBox="0 0 460 210" role="img" aria-label="' + MAT[mat].name + '第 ' + day + ' 天：' + MAT[mat].steps[k][1] + '">' + s + '</svg>';
+    $('dayN').textContent = day;
+    $('growCap').innerHTML = MAT[mat].name + '　第 ' + day + ' 天<small>' + MAT[mat].steps[k][1] + '</small>';
+  }
+  UNIT.seg($('matSeg'), function(v){ mat = v; day = 0; $('daySl').value = 0; drawGrow(); });
+  $('daySl').addEventListener('input', function(){ day = Number(this.value); drawGrow(); });
+  function paintLog(){
+    $('logBody').innerHTML = LOG.length ? LOG.map(function(r){ return '<tr><td>' + MAT[r.m].name + '</td><td>第 ' + r.d + ' 天</td><td>' + r.t + '</td></tr>'; }).join('') : '<tr><td colspan="3" class="dim">還沒有紀錄</td></tr>';
+  }
+  $('logBtn').addEventListener('click', function(){
+    if(LOG.some(function(r){ return r.m === mat && r.d === day; })){ B1.toast('這一天已經記錄過了'); return; }
+    LOG.push({ m:mat, d:day, t:MAT[mat].steps[stage(mat, day)][1] }); LOG.sort(function(a, b){ return a.m === b.m ? a.d - b.d : (a.m < b.m ? -1 : 1); });
+    paintLog(); B1.sound.play('paper');
+    var mine = LOG.filter(function(r){ return r.m === mat; });
+    if(mine.length >= 3 && mine.some(function(r){ return r.d >= 14; })){ B1.toast(MAT[mat].name + '的觀察日誌完成！'); logDone[mat] = 1; B1.record('1-2-c4', true, '', 'lab-log-' + mat, 'lab'); checkA(); }
+  });
+  var logDone = {}, discADone = false;
+  function checkA(){ if(Object.keys(logDone).length >= 1 && discADone) stamp('a', '實驗 1-1'); }
+  disc($('discA'), [
+    { q:'落地生根是用哪一種營養器官長出新植株？', o:['葉','根','莖','種子'], e:'新植株從葉緣的缺刻處長出來，是用葉繁殖。', c:'1-2-c4' },
+    { q:'馬鈴薯的新芽從哪裡長出來？這說明馬鈴薯是哪一種構造？', o:['芽眼；莖','切口；根','表皮任何地方；根','芽眼；葉'], e:'芽眼就是莖上的芽，馬鈴薯是膨大的莖（塊莖）。', c:'1-2-c4', m:{ 1:'M13', 2:'M13' } },
+    { q:'用這些方法長出的新植株，和原來的植物相比會怎樣？', o:['特徵相同，因為是無性生殖','特徵完全不同','一定開出不同顏色的花','一定比較容易生病'], e:'營養器官繁殖不經精卵結合，子代遺傳物質和親代相同。', c:'1-2-c1', m:{ 1:'M10' } }
+  ], function(){ discADone = true; if(!Object.keys(logDone).length) B1.toast('再完成一種材料的觀察日誌，就能蓋印章！'); checkA(); });
+  paintLog();
+
+  /* ================= 實驗 1-2：一層層拆開花 ================= */
+  var LAYERS = [
+    { id:'sepal', name:'花萼', n:5, col:'#4FA35F', note:'最外層，綠色，保護花苞' },
+    { id:'petal', name:'花瓣', n:5, col:'#F7A9C0', note:'鮮豔，吸引昆蟲' },
+    { id:'stamen', name:'雄蕊', n:6, col:'#F7C548', note:'花藥＋花絲，產生花粉' },
+    { id:'pistil', name:'雌蕊', n:1, col:'#9FD69B', note:'柱頭＋花柱＋子房' }
+  ];
+  var peeled = 0;
+  function drawTop(){
+    var s = '', cx = 230, cy = 120;
+    if(peeled < 1) for(var i = 0; i < 5; i++){ var a = i * 72 + 36; s += '<g transform="rotate(' + a + ' ' + cx + ' ' + cy + ')">' + C('ellipse', { cx:cx, cy:cy - 74, rx:20, ry:34 }, '#4FA35F') + '</g>'; }
+    if(peeled < 2) for(var j = 0; j < 5; j++){ var b = j * 72; s += '<g transform="rotate(' + b + ' ' + cx + ' ' + cy + ')">' + C('ellipse', { cx:cx, cy:cy - 54, rx:30, ry:46 }, '#F7A9C0') + '</g>'; }
+    if(peeled < 3) for(var k = 0; k < 6; k++){ var r = k * 60, rad = r * Math.PI / 180, x = cx + Math.sin(rad) * 30, y = cy - Math.cos(rad) * 30; s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x + '" y2="' + y + '" stroke="#F2E2A0" stroke-width="3"/>' + C('ellipse', { cx:x, cy:y, rx:6, ry:8 }, '#F7C548'); }
+    if(peeled < 4) s += C('circle', { cx:cx, cy:cy, r:12 }, '#9FD69B') + C('circle', { cx:cx, cy:cy, r:6 }, '#7CC277');
+    else s += '<text x="' + cx + '" y="' + (cy + 6) + '" font-size="16" text-anchor="middle" fill="#8A6E58" font-weight="700">全部拆完了！</text>';
+    $('flowerTop').innerHTML = '<svg viewBox="0 0 460 240" role="img" aria-label="從上往下看的花，還剩 ' + (4 - peeled) + ' 層構造">' + s + '</svg>';
+  }
+  function partIcon(L){
+    var s = '';
+    if(L.id === 'sepal') s = C('ellipse', { cx:30, cy:30, rx:12, ry:22 }, L.col);
+    else if(L.id === 'petal') s = C('ellipse', { cx:30, cy:30, rx:16, ry:24 }, L.col);
+    else if(L.id === 'stamen') s = '<line x1="30" y1="54" x2="30" y2="18" stroke="#F2E2A0" stroke-width="4"/>' + C('ellipse', { cx:30, cy:14, rx:7, ry:10 }, L.col);
+    else s = C('ellipse', { cx:30, cy:46, rx:13, ry:11 }, L.col) + '<rect x="27" y="14" width="6" height="26" rx="3" fill="#9FD69B"/>' + C('ellipse', { cx:30, cy:12, rx:9, ry:5 }, '#7CC277');
+    return '<svg viewBox="0 0 60 60" width="54" height="54" aria-hidden="true">' + s + '</svg>';
+  }
+  function paintSheet(){
+    $('sheet').innerHTML = LAYERS.slice(0, peeled).map(function(L){ return '<div class="it">' + partIcon(L) + '<br>' + L.name + ' × ' + L.n + '<br><span class="dim" style="font-weight:500">' + L.note + '</span></div>'; }).join('') || '<span class="dim">拆下來的構造會貼在這裡</span>';
+  }
+  $('peelBtns').innerHTML = B1.shuffle(LAYERS.slice()).map(function(L){ return '<button type="button" class="btn small ghost" data-l="' + L.id + '">拆下「' + L.name + '」</button>'; }).join('');
+  $('peelBtns').querySelectorAll('button').forEach(function(b){ b.addEventListener('click', function(){
+    if(peeled >= 4) return;
+    var want = LAYERS[peeled], ok = b.getAttribute('data-l') === want.id;
+    if(ok){
+      peeled++; b.disabled = true; drawTop(); paintSheet(); B1.sound.play('paper');
+      $('peelFb').className = 'fb ok'; $('peelFb').textContent = '○ 拆下' + want.name + '（' + want.n + ' 個）。' + (peeled < 4 ? '再拆下一層。' : '花由外而內：花萼 → 花瓣 → 雄蕊 → 雌蕊！');
+      B1.record('1-3b-c1', true, '', 'lab-peel-' + want.id, 'lab');
+      if(peeled === 4){ $('ovaryBox').hidden = false; drawOvary(); peelDone = true; checkB(); }
+    } else {
+      B1.sound.play('ng'); $('peelFb').className = 'fb ng'; $('peelFb').textContent = '✕ 它還在裡面喔，先拆最外層的構造。';
+      B1.record('1-3b-c1', false, '', 'lab-peel-order', 'lab');
+    }
+  }); });
+  function drawOvary(){
+    var s = C('ellipse', { cx:230, cy:110, rx:90, ry:70 }, '#9FD69B') + C('ellipse', { cx:230, cy:110, rx:66, ry:50 }, '#E8F6E2');
+    for(var i = 0; i < 8; i++){ var x = 186 + (i % 4) * 30, y = 92 + Math.floor(i / 4) * 36; s += '<path d="M230 110 L' + x + ' ' + y + '" stroke="#7CC277" stroke-width="2"/>' + C('ellipse', { cx:x, cy:y, rx:10, ry:12 }, '#FFFDF7'); }
+    s += '<text x="340" y="70" font-size="14" font-weight="700" fill="#3F9A55">子房壁</text><text x="330" y="160" font-size="14" font-weight="700" fill="#8A6E58">胚珠</text>';
+    $('ovaryStage').innerHTML = '<svg viewBox="0 0 460 210" role="img" aria-label="縱切的子房，裡面有 8 顆胚珠">' + s + '</svg>';
+  }
+  var peelDone = false, discBDone = false;
+  function checkB(){ if(peelDone && discBDone) stamp('b', '實驗 1-2'); }
+  disc($('discB'), [
+    { q:'花的構造由外而內，正確的順序是？', o:['花萼 → 花瓣 → 雄蕊 → 雌蕊','花瓣 → 花萼 → 雌蕊 → 雄蕊','雄蕊 → 雌蕊 → 花瓣 → 花萼','花萼 → 雄蕊 → 花瓣 → 雌蕊'], e:'最外層是花萼，往內依序是花瓣、雄蕊，最中央是雌蕊。', c:'1-3b-c1' },
+    { q:'縱切子房後看到的一粒粒構造是什麼？將來會變成什麼？', o:['胚珠；種子','花粉；果實','胚珠；果實','花藥；種子'], e:'子房內的胚珠受精後發育成種子，子房發育成果實。', c:'1-3b-c4', m:{ 2:'M24' } },
+    { q:'用手指輕碰雄蕊的花藥，手上沾到的黃色粉末是什麼？', o:['花粉','孢子','胚珠','花蜜'], e:'花藥會產生花粉，成熟時裂開散出。', c:'1-3b-c1' }
+  ], function(){ discBDone = true; checkB(); });
+  drawTop(); paintSheet();
+
+  /* ================= 實驗 1-3：觀察卵細胞 ================= */
+  var cracked = false;
+  var MARK = [['①', 118, 78], ['②', 384, 60], ['③', 384, 150], ['④', 230, 26], ['⑤', 70, 160], ['⑥', 330, 196]];
+  function drawEgg(){
+    var s = '';
+    if(!cracked){
+      s = C('ellipse', { cx:230, cy:110, rx:70, ry:90 }, '#F3E1C8') + '<ellipse cx="230" cy="40" rx="30" ry="12" fill="none" stroke="#C9A97E" stroke-width="2" stroke-dasharray="4 4"/>' +
+        '<text x="320" y="44" font-size="13" font-weight="700" fill="#8A6E58">鈍端（氣室在這裡）</text>';
+      for(var i = 0; i < 14; i++) s += '<circle cx="' + (190 + (i * 37) % 80) + '" cy="' + (70 + (i * 53) % 110) + '" r="1.6" fill="#C9A97E"/>';
+      s += '<text x="320" y="130" font-size="13" fill="#8A6E58">蛋殼上有許多小氣孔</text>';
+    } else {
+      s = C('ellipse', { cx:230, cy:118, rx:200, ry:88 }, '#EEF7FD') + C('ellipse', { cx:230, cy:118, rx:150, ry:66 }, '#FBFBF2') +
+        C('ellipse', { cx:230, cy:118, rx:110, ry:48 }, '#F4F2DA') + C('circle', { cx:230, cy:118, r:40 }, '#F7C548') + C('circle', { cx:218, cy:104, r:7 }, '#FFF6D8') +
+        '<path d="M190 118 q-20 6 -36 -6 q-8 -6 -18 0" stroke="#F3EAD8" stroke-width="5" fill="none"/><path d="M270 118 q20 6 36 -6 q8 -6 18 0" stroke="#F3EAD8" stroke-width="5" fill="none"/>' +
+        '<path d="M400 40 q30 30 0 70" stroke="#E7D3B4" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M398 46 q22 26 0 58" stroke="#FFFDF7" stroke-width="3" fill="none"/>';
+      var tgt = [[212, 104], [404, 70], [400, 104], [230, 80], [146, 113], [300, 156]];
+      MARK.forEach(function(m, i){ s += '<line x1="' + m[1] + '" y1="' + m[2] + '" x2="' + tgt[i][0] + '" y2="' + tgt[i][1] + '" stroke="#8A6E58" stroke-width="1.5"/>' + C('circle', { cx:m[1], cy:m[2], r:14 }, '#FFFDF7') + '<text x="' + m[1] + '" y="' + (m[2] + 6) + '" font-size="16" font-weight="700" text-anchor="middle" fill="#2F86B8">' + m[0] + '</text>'; });
+    }
+    $('eggStage').innerHTML = '<svg viewBox="0 0 460 220" role="img" aria-label="' + (cracked ? '倒在培養皿裡的雞蛋，標有 6 個編號' : '一顆完整的雞蛋') + '">' + s + '</svg>';
+  }
+  drawEgg();
+  var eggMatched = false, discCDone = false;
+  function checkC(){ if(eggMatched && discCDone) stamp('c', '實驗 1-3'); }
+  $('crackBtn').addEventListener('click', function(){
+    if(cracked) return; cracked = true; drawEgg(); B1.sound.play('paper'); $('eggParts').hidden = false;
+    UNIT.match($('eggGrid'), $('eggChips'), $('eggFb'), [
+      { id:'disc', name:'①', ans:'胚盤：細胞核所在，受精後發育成胚胎' },
+      { id:'shell', name:'②', ans:'卵殼：保護，有氣孔可交換氣體' },
+      { id:'memb', name:'③', ans:'卵殼膜：卵殼內側的薄膜' },
+      { id:'yolk', name:'④', ans:'卵黃：儲存養分，是卵細胞的主要部分' },
+      { id:'chal', name:'⑤', ans:'繫帶：固定卵黃的位置' },
+      { id:'white', name:'⑥', ans:'卵白：提供水分與養分，保護卵黃' }
+    ], '1-3a-c3', 'egg-lab', { hint:' 順著線看它指到哪一個部位。', doneText:'' });
+    $('eggChips').addEventListener('click', function(){ if(!eggMatched && !$('eggGrid').querySelector('.cellcard:not(.ok)')){ eggMatched = true; checkC(); } });
+  });
+  $('eggReset').addEventListener('click', function(){ cracked = false; drawEgg(); $('eggParts').hidden = true; });
+  disc($('discC'), [
+    { q:'雞蛋中，哪一部分是卵細胞？', o:['卵黃（含胚盤）','整顆雞蛋','卵白','卵殼'], e:'卵細胞是卵黃和胚盤，外有卵黃膜；卵白、卵殼膜和卵殼都在細胞外面。', c:'1-3a-c1' },
+    { q:'胚盤的功能是什麼？', o:['是細胞核所在，受精後發育成胚胎','儲存大量養分','讓空氣進出','固定卵黃'], e:'胚盤含細胞核，若卵已受精，胚盤會發育成小雞的胚胎。', c:'1-3a-c1', m:{ 1:'M16' } },
+    { q:'雞的胚胎在發育時，主要的養分來源是？', o:['卵黃','母雞的血液','卵殼','空氣'], e:'雞是卵生，胚胎靠卵中儲存的卵黃（和卵白）提供養分。', c:'1-3a-c3', m:{ 1:'M18' } }
+  ], function(){ discCDone = true; if(!eggMatched) B1.toast('再完成打蛋後的配對，就能蓋印章！'); checkC(); });
+})();
+</script>
+</body>
+</html>
