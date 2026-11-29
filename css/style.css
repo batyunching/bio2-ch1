@@ -372,3 +372,6 @@ html.reduce-motion *, html.reduce-motion *::before{ animation:none !important; t
 .story-scene figure{ margin:0; text-align:center; font-size:.8rem; color:var(--dim); font-weight:700; }
 /* 地圖上的單元色（unit-3a／3b 對應水藍與橘） */
 .unit-3a{ --u:var(--u3); --ud:var(--u3d); } .unit-3b{ --u:var(--u4); --ud:var(--u4d); }
+
+/* 手機：三欄的頁首（右側排行榜、印章）改成換行 */
+@media (max-width:700px){ .unit-hero{ grid-template-columns:auto 1fr !important; } .unit-hero > div:nth-child(3){ grid-column:1 / -1; } }

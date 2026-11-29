@@ -215,7 +215,7 @@
     { page:'games',    href:'games/index.html', label:'遊樂園' }
   ];
   /* ★ 已開放的頁面（每完成一頁就加進來；沒開放的頁面在選單與地圖上會顯示「製作中」） */
-  var READY = ['index.html', 'unit1-1.html', 'unit1-2.html', 'unit1-3a.html', 'unit1-3b.html', 'lab.html', 'explore.html', 'mindmap.html', 'quiz.html', 'analysis.html'];
+  var READY = ['index.html', 'unit1-1.html', 'unit1-2.html', 'unit1-3a.html', 'unit1-3b.html', 'lab.html', 'explore.html', 'mindmap.html', 'quiz.html', 'analysis.html', 'games/index.html'];
   function isReady(href){ return READY.indexOf(href) >= 0; }
   function buildNav(){
     var body = document.body, root = body.getAttribute('data-root') || './', current = body.getAttribute('data-page') || '';

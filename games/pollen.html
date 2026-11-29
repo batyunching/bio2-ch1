@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>授粉快遞與種子大遠征｜遊樂園｜下冊第1章 新生命的誕生</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+<script src="https://batyunching.github.io/bio/js/account.js" data-chapter="b2ch1" data-prefix="b2ch1."></script>
+<style>
+.field{ max-width:760px; margin:0 auto; touch-action:none; user-select:none; }
+.field svg{ display:block; width:100%; height:auto; border-radius:16px; }
+.phase{ display:inline-block; padding:2px 12px; border-radius:999px; color:#fff; font-weight:700; font-size:.85rem; background:var(--u4d); }
+.ways{ display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; margin-top:10px; }
+@media (max-width:600px){ .ways{ grid-template-columns:repeat(2, 1fr); } }
+.ways button{ min-height:56px; border:none; border-radius:16px; background:#fff; font:700 1rem var(--title); color:var(--ink); cursor:pointer; box-shadow:0 0 0 2px #E6D4B4, 0 5px 0 #E6D4B4; }
+.ways button.ok{ background:#E2F4E3; box-shadow:0 0 0 3px var(--ok); } .ways button.ng{ background:#FBE3E0; box-shadow:0 0 0 3px var(--ng); }
+.orch{ display:flex; flex-wrap:wrap; gap:4px; font-size:1.5rem; min-height:40px; }
+</style>
+</head>
+<body data-page="games" data-root="../">
+<main class="wrap unit-4">
+  <div class="paper tape mt">
+    <div class="unit-hero" style="grid-template-columns:auto 1fr 260px">
+      <div id="heroIc"></div>
+      <div>
+        <span class="code">遊樂園｜授粉快遞與種子大遠征（1-3 開花植物）</span>
+        <h1>從一朵花到一片果園</h1>
+        <p style="margin:0">共 5 回合。①<b>授粉快遞</b>：用手指拖著蜜蜂，先碰花藥沾花粉，再送到<b>同一種花</b>的柱頭。②<b>種子大遠征</b>：選對傳播方式，再把種子往後拉、放手彈射，讓它落在遠離母株的土壤上發芽！</p>
+      </div>
+      <div><h3 style="margin:0">班級排行榜</h3><ol class="board" id="lb"></ol></div>
+    </div>
+  </div>
+  <div class="paper mt">
+    <div class="game-top"><span>分數 <span class="big" id="sc">0</span></span><span id="rd">第 1 / 5 回合</span><span id="ph"></span><span style="flex:1"></span><span>🌱 發芽 <b id="sp">0</b></span></div>
+    <div class="field mt" id="field"></div>
+    <p class="cap" id="cap">按「開始」接下第一張快遞單</p>
+    <div id="panel"></div>
+    <div class="fb" id="fb" aria-live="polite" style="text-align:center"></div>
+    <h3 class="mt" style="margin-bottom:4px">🌳 我的果園</h3>
+    <div class="orch" id="orch"><span class="dim" style="font-size:.9rem">發芽的種子會在這裡長成新的花</span></div>
+    <div class="btns mt" style="justify-content:center"><button class="btn" id="go">▶ 開始</button></div>
+  </div>
+  <p class="mt"><a class="btn ghost" href="index.html">◀ 回遊樂園</a></p>
+</main>
+
+<script src="../js/clay.js"></script>
+<script src="../js/clay-b1.js"></script>
+<script src="../js/common.js"></script>
+<script src="../js/board.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $ = B1.$, C = CLAY.h.C;
+  CLAY.ensureDefs();
+  $('heroIc').innerHTML = CLAY.svg('orchard', 150, { cls:'wobble' });
+  BOARD.top('pollen', $('lb'));
+  var SEEDS = [
+    { n:'蒲公英', em:'🌼', way:'wind', why:'果實上有冠毛，像小降落傘', c:'#F7C548' },
+    { n:'鬼針草', em:'🌾', way:'ani', why:'果實有倒鉤，會黏在動物身上', c:'#8C6A52' },
+    { n:'椰子', em:'🥥', way:'water', why:'果實有厚纖維，可以浮在水上', c:'#A0703E' },
+    { n:'鳳仙花', em:'🌺', way:'pop', why:'果實成熟裂開，把種子彈出去', c:'#E86A5C' },
+    { n:'槭樹', em:'🍁', way:'wind', why:'果實有翅膀，會旋轉飄遠', c:'#C56F22' }
+  ];
+  var WAYS = [{ id:'wind', n:'🌬 風' }, { id:'ani', n:'🐦 動物' }, { id:'water', n:'🌊 水' }, { id:'pop', n:'💥 彈力' }];
+  var G = null, SVGNS = 'http://www.w3.org/2000/svg';
+  function pt(svg, e){ var p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
+
+  /* ================= 第一段：授粉快遞 ================= */
+  function flowerSvg(f){
+    var x = f.x, y = f.y, s = '<path d="M' + x + ' 330 V' + (y + 30) + '" stroke="#5DB36B" stroke-width="6"/>' + C('ellipse', { cx:x - 18, cy:y + 70, rx:16, ry:7 }, '#5DB36B');
+    for(var i = 0; i < 5; i++) s += '<ellipse cx="' + x + '" cy="' + (y - 34) + '" rx="20" ry="34" fill="' + f.col + '" transform="rotate(' + (i * 72) + ' ' + x + ' ' + y + ')" filter="url(#cl-tex)"/>';
+    s += C('circle', { cx:x, cy:y, r:16 }, '#FFF4D6');
+    f.anth.forEach(function(a){ s += '<line x1="' + x + '" y1="' + y + '" x2="' + a[0] + '" y2="' + a[1] + '" stroke="#F2E2A0" stroke-width="3"/>' + C('ellipse', { cx:a[0], cy:a[1], rx:7, ry:9 }, '#F7C548'); });
+    s += '<line x1="' + x + '" y1="' + y + '" x2="' + x + '" y2="' + (y - 26) + '" stroke="#9FD69B" stroke-width="5"/>' + C('ellipse', { cx:x, cy:y - 30, rx:10, ry:6 }, '#7CC277');
+    if(f.dusted) s += '<circle cx="' + (x - 4) + '" cy="' + (y - 32) + '" r="3" fill="#F2A23A"/><circle cx="' + (x + 4) + '" cy="' + (y - 31) + '" r="3" fill="#F2A23A"/>';
+    s += '<text x="' + x + '" y="' + (y + 104) + '" font-size="15" font-weight="700" text-anchor="middle" fill="#8A6E58" stroke="#FFFDF7" stroke-width="5" paint-order="stroke">' + f.label + '</text>';
+    return s;
+  }
+  function beeInner(pollen){
+    return '<circle r="30" fill="transparent"/>' + C('ellipse', { cx:0, cy:0, rx:20, ry:15 }, '#F7C548') + '<path d="M-5 -14 v28 M6 -13 v26" stroke="#4A3426" stroke-width="5"/>' +
+      C('ellipse', { cx:-5, cy:-20, rx:11, ry:7 }, '#DCEFF8') + C('ellipse', { cx:9, cy:-20, rx:11, ry:7 }, '#DCEFF8') + '<circle cx="17" cy="-3" r="2.6" fill="#2B1D14"/>' +
+      (pollen ? '<circle cx="-9" cy="15" r="4" fill="#F2A23A"/><circle cx="3" cy="17" r="4" fill="#F2A23A"/><circle cx="12" cy="13" r="3.5" fill="#F2A23A"/>' : '');
+  }
+  function beeSvg(b){ return '<g id="bee" style="cursor:grab" transform="translate(' + b.x + ' ' + b.y + ')">' + beeInner(b.pollen) + '</g>'; }
+  function scene1(){
+    var s = '<rect width="600" height="340" fill="#EAF5FB"/><rect y="300" width="600" height="40" fill="#BFE3A8"/>';
+    G.F.forEach(function(f){ s += flowerSvg(f); });
+    s += beeSvg(G.bee);
+    $('field').innerHTML = '<svg viewBox="0 0 600 340" role="img" aria-label="三朵花和一隻蜜蜂">' + s + '</svg>';
+    var svg = $('field').querySelector('svg'); bindBee(svg);
+  }
+  function bindBee(svg){
+    var drag = false, bee = svg.querySelector('#bee');
+    bee.addEventListener('pointerdown', function(e){ if(G.stage !== 'bee') return; drag = true; svg.setPointerCapture(e.pointerId); e.preventDefault(); });
+    svg.addEventListener('pointermove', function(e){
+      if(!drag || G.stage !== 'bee') return; var p = pt(svg, e), had = G.bee.pollen;
+      G.bee.x = Math.max(20, Math.min(580, p.x)); G.bee.y = Math.max(20, Math.min(320, p.y));
+      bee.setAttribute('transform', 'translate(' + G.bee.x + ' ' + G.bee.y + ')');
+      hit(); if(G.stage === 'bee' && had !== G.bee.pollen) bee.innerHTML = beeInner(G.bee.pollen);
+    });
+    svg.addEventListener('pointerup', function(){ drag = false; });
+  }
+  function near(a, b, r){ return Math.hypot(a[0] - b[0], a[1] - b[1]) < r; }
+  function hit(){
+    var b = [G.bee.x, G.bee.y];
+    G.F.forEach(function(f){
+      if(!G.bee.pollen && f.src && f.anth.some(function(a){ return near(b, a, 24); })){ G.bee.pollen = true; B1.sound.play('pop'); say('ok', '沾到花粉了！送到同一種花的柱頭上。'); }
+      if(G.bee.pollen && near(b, [f.x, f.y - 30], 22) && !f.src){
+        if(f.same){ f.dusted = true; G.stage = 'done1'; scene1(); success(); }
+        else if(!G.wrongFlower){ G.wrongFlower = true; G.miss++; B1.sound.play('ng'); say('ng', '✕ 這是不同種的花，花粉管不會長！找和花粉來源同一種的花。'); B1.record('1-3b-c3', false, '', 'game-pollen-species', 'game'); setTimeout(function(){ G.wrongFlower = false; }, 1500); }
+      }
+      if(!G.bee.pollen && !f.src && near(b, [f.x, f.y - 30], 22) && !G.warned){ G.warned = true; say('', '先去有花粉的那朵花沾花粉喔。'); setTimeout(function(){ G.warned = false; }, 1500); }
+    });
+  }
+  function say(k, t){ $('fb').className = 'fb ' + (k || ''); $('fb').textContent = t; }
+  function success(){
+    B1.sound.play('win'); var pts = G.miss ? 10 : 20; add(pts); say('ok', '○ 授粉成功！+' + pts + '　接著看花粉管怎麼長…');
+    B1.record('1-3b-c2', true, '', 'game-pollen-ok', 'game');
+    var f = G.F.filter(function(x){ return x.same; })[0], k = 0;
+    var tube = setInterval(function(){
+      k++; var svg = $('field').querySelector('svg'), old = svg.querySelector('#tube'); if(old) old.remove();
+      var g = document.createElementNS(SVGNS, 'g'); g.id = 'tube';
+      g.innerHTML = '<path d="M' + f.x + ' ' + (f.y - 30) + ' V' + (f.y - 30 + k * 9) + '" stroke="#F2A23A" stroke-width="4" stroke-linecap="round"/>' + (k >= 4 ? '<circle cx="' + f.x + '" cy="' + (f.y + 6) + '" r="7" fill="#D9668A"/>' : '');
+      svg.appendChild(g); B1.sound.play('paper');
+      if(k >= 4){ clearInterval(tube); say('ok', '花粉管到達胚珠，精細胞和卵細胞結合，完成受精！'); setTimeout(fruitQ, 900); }
+    }, 420);
+  }
+  function fruitQ(){
+    var qs = [
+      { q:'受精後，子房會變成什麼？', o:['果實', '種子', '花瓣'], m:'M24' },
+      { q:'受精後，胚珠會變成什麼？', o:['種子', '果實', '花粉'], m:'M24' }
+    ], i = 0;
+    function ask(){
+      var q = qs[i], order = B1.shuffle([0, 1, 2]);
+      $('panel').innerHTML = '<p style="font-weight:700;text-align:center;margin:.4em 0">🍎 ' + q.q + '</p><div class="choice">' + order.map(function(k){ return '<button type="button" data-k="' + k + '">' + q.o[k] + '</button>'; }).join('') + '</div>';
+      $('panel').querySelectorAll('[data-k]').forEach(function(b){ b.addEventListener('click', function(){
+        var ok = b.getAttribute('data-k') === '0'; $('panel').querySelectorAll('[data-k]').forEach(function(x){ x.disabled = true; if(x.getAttribute('data-k') === '0') x.classList.add('ok'); });
+        if(!ok) b.classList.add('ng'); B1.sound.play(ok ? 'ok' : 'ng'); if(ok) add(5);
+        B1.record('1-3b-c4', ok, ok ? '' : q.m, 'game-pollen-fruit' + i, 'game');
+        setTimeout(function(){ i++; if(i < qs.length) ask(); else { $('panel').innerHTML = ''; part2(); } }, 900);
+      }); });
+    }
+    ask();
+  }
+  function round(){
+    G.r++; if(G.r > 5) return over();
+    $('rd').textContent = '第 ' + G.r + ' / 5 回合'; $('ph').innerHTML = '<span class="phase">① 授粉快遞</span>';
+    var main = B1.shuffle([['#F7A9C0', '粉紅花'], ['#9CC8E4', '藍色花'], ['#C9B3EC', '紫色花']]), xs = B1.shuffle([110, 300, 490]);
+    var srcX = xs[0], sameX = xs[1], difX = xs[2];
+    function mk(x, col, label, src, same){ var y = 180 + (x % 3) * 6; return { x:x, y:y, col:col, label:label, src:src, same:same, dusted:false, anth:[[x - 26, y - 14], [x + 26, y - 14], [x - 14, y + 26], [x + 14, y + 26]] }; }
+    G.F = [mk(srcX, main[0][0], main[0][1] + '（有花粉）', true, false), mk(sameX, main[0][0], main[0][1], false, true), mk(difX, main[1][0], main[1][1], false, false)];
+    G.bee = { x:300, y:44, pollen:false }; G.stage = 'bee'; G.miss = 0;
+    $('cap').innerHTML = '快遞單：把<b>' + main[0][1] + '</b>的花粉送到另一朵<b>' + main[0][1] + '</b>的柱頭<small>拖著蜜蜂移動（滑鼠或手指）</small>';
+    say('', ''); scene1();
+  }
+
+  /* ================= 第二段：種子大遠征 ================= */
+  function terrain(x){ if(x < 200) return 'near'; if(x >= 270 && x < 330) return 'rock'; if(x >= 410 && x < 480) return 'river'; return 'soil'; }
+  function scene2(path, land){
+    var s = '<rect width="600" height="300" fill="#EAF5FB"/>' +
+      '<rect x="0" y="250" width="600" height="50" fill="#9C7A55"/><rect x="200" y="246" width="70" height="8" fill="#6E9F4A"/><rect x="330" y="246" width="80" height="8" fill="#6E9F4A"/><rect x="480" y="246" width="120" height="8" fill="#6E9F4A"/>' +
+      '<rect x="0" y="246" width="200" height="8" fill="#7E8F5A"/><text x="100" y="282" font-size="13" text-anchor="middle" fill="#FFF4D6" font-weight="700">母株附近（太擁擠）</text>' +
+      C('path', { d:'M268 252 Q285 220 300 226 Q318 214 332 252Z' }, '#9A9A9A') + '<text x="300" y="282" font-size="13" text-anchor="middle" fill="#FFF4D6" font-weight="700">岩石</text>' +
+      '<rect x="410" y="248" width="70" height="52" fill="#7FC3E8"/><text x="445" y="282" font-size="13" text-anchor="middle" fill="#fff" font-weight="700">河流</text>' +
+      '<text x="235" y="282" font-size="13" text-anchor="middle" fill="#FFF4D6" font-weight="700">土壤</text><text x="370" y="282" font-size="13" text-anchor="middle" fill="#FFF4D6" font-weight="700">土壤</text><text x="540" y="282" font-size="13" text-anchor="middle" fill="#FFF4D6" font-weight="700">土壤</text>' +
+      '<path d="M70 250 V150" stroke="#7A5530" stroke-width="12"/>' + C('circle', { cx:70, cy:130, r:44 }, '#4FA35F') + '<text x="70" y="138" font-size="22" text-anchor="middle">' + G.seed.em + '</text>' +
+      (G.windOn ? '<text x="520" y="40" font-size="15" font-weight="700" fill="#2F86B8">風 →→</text>' : '') +
+      '<path d="M120 250 V200" stroke="#8C6A52" stroke-width="6"/><path d="M110 200 L120 186 L130 200" stroke="#8C6A52" stroke-width="5" fill="none"/>';
+    if(path) path.forEach(function(p, i){ if(i % 3 === 0) s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.5" fill="#8A6E58" opacity=".6"/>'; });
+    if(!land) s += '<line id="band" x1="120" y1="190" x2="120" y2="190" stroke="#C56F22" stroke-width="3"/>';
+    var sx = land ? land[0] : 120, sy = land ? land[1] : 190;
+    s += '<g id="seed" style="cursor:grab" transform="translate(' + sx + ' ' + sy + ')"><circle r="26" fill="transparent"/>' + C('circle', { cx:0, cy:0, r:11 }, G.seed.c) + '</g>';
+    if(land && land[2]) s += '<g class="pop"><path d="M' + land[0] + ' 248 V218" stroke="#5DB36B" stroke-width="4"/>' + C('ellipse', { cx:land[0] - 9, cy:220, rx:10, ry:5 }, '#5DB36B') + C('ellipse', { cx:land[0] + 9, cy:214, rx:10, ry:5 }, '#5DB36B') + '</g>';
+    $('field').innerHTML = '<svg viewBox="0 0 600 300" role="img" aria-label="種子彈射場：母株附近、土壤、岩石、河流">' + s + '</svg>';
+  }
+  function part2(){
+    G.seed = SEEDS[(G.r - 1) % SEEDS.length]; G.windOn = false; G.pull = null; G.stage = 'way';
+    $('ph').innerHTML = '<span class="phase">② 種子大遠征</span>';
+    $('cap').innerHTML = '你得到了 <b>' + G.seed.em + ' ' + G.seed.n + '</b> 的種子：' + G.seed.why + '<small>它靠什麼傳播？</small>';
+    scene2();
+    $('panel').innerHTML = '<div class="ways">' + WAYS.map(function(w){ return '<button type="button" data-w="' + w.id + '">' + w.n + '</button>'; }).join('') + '</div>';
+    $('panel').querySelectorAll('[data-w]').forEach(function(b){ b.addEventListener('click', function(){
+      if(G.stage !== 'way') return; G.stage = 'aim';
+      G.right = b.getAttribute('data-w') === G.seed.way;
+      b.classList.add(G.right ? 'ok' : 'ng'); if(!G.right) $('panel').querySelector('[data-w="' + G.seed.way + '"]').classList.add('ok');
+      B1.sound.play(G.right ? 'ok' : 'ng'); B1.record('1-3b-c5', G.right, '', 'game-pollen-way-' + G.seed.n, 'game');
+      if(G.right){ add(10); G.windOn = G.seed.way === 'wind'; }
+      say(G.right ? 'ok' : 'ng', (G.right ? '○ 選對了！' : '✕ 選錯了，飛不遠喔。') + '現在把種子往左下拉，放手就會彈射出去！');
+      scene2(); bindSling();
+    }); });
+  }
+  function bindSling(){
+    var svg = $('field').querySelector('svg'), drag = false, seed = svg.querySelector('#seed'), band = svg.querySelector('#band');
+    seed.addEventListener('pointerdown', function(e){ if(G.stage !== 'aim') return; drag = true; svg.setPointerCapture(e.pointerId); e.preventDefault(); });
+    svg.addEventListener('pointermove', function(e){
+      if(!drag) return; var p = pt(svg, e), dx = Math.min(0, p.x - 120), dy = Math.max(0, p.y - 190), L = Math.hypot(dx, dy);
+      if(L > 90){ dx *= 90 / L; dy *= 90 / L; } G.pull = [120 + dx, 190 + dy];
+      seed.setAttribute('transform', 'translate(' + G.pull[0] + ' ' + G.pull[1] + ')'); band.setAttribute('x2', G.pull[0]); band.setAttribute('y2', G.pull[1]);
+    });
+    svg.addEventListener('pointerup', function(){ if(!drag) return; drag = false; if(G.pull && Math.hypot(G.pull[0] - 120, G.pull[1] - 190) > 15) fly(); });
+  }
+  function fly(){
+    G.stage = 'fly'; $('panel').innerHTML = '';
+    var vx = (120 - G.pull[0]) * .11, vy = (190 - G.pull[1]) * .11, x = 120, y = 190, path = [], way = G.seed.way, mult = G.right ? 1 : .55, bird = false;
+    vx *= mult; vy *= mult; G.pull = null; B1.sound.play('pop');
+    var t = setInterval(function(){
+      for(var k = 0; k < 3; k++){
+        if(G.right && way === 'wind'){ vx += .05; vy -= .08; }
+        if(G.right && way === 'ani' && !bird && x > 200 && y < 210){ bird = true; vx += 2.4; }
+        vy += .32; x += vx; y += vy; path.push([x, y]);
+        if(y >= 248 || x >= 590){ y = Math.min(y, 248); x = Math.min(x, 590); break; }
+      }
+      scene2(path, [x, y, false]);
+      if(y >= 248 || x >= 590){ clearInterval(t); landed(x, path); }
+    }, 60);
+  }
+  function landed(x, path){
+    var T = terrain(x), ok = false, msg;
+    if(T === 'river' && G.seed.way === 'water' && G.right){ x = 520; T = 'soil'; msg = '椰子浮在河上，漂到對岸的土壤！'; }
+    if(T === 'soil'){ ok = true; msg = (msg || '落在土壤上') + '，有水分、適當溫度和空氣，發芽了！'; }
+    else msg = { near:'落在母株附近，太擁擠、照不到陽光，沒能長大。', rock:'落在岩石上，沒有土壤和水分，無法發芽。', river:'掉進河裡被沖走了。' }[T];
+    scene2(path, [x, 248, ok]);
+    say(ok ? 'ok' : 'ng', (ok ? '○ ' : '✕ ') + msg);
+    B1.sound.play(ok ? 'win' : 'ng'); B1.record('1-3b-c5', ok, '', 'game-pollen-land', 'game');
+    if(ok){ add(20); G.sp++; $('sp').textContent = G.sp; var o = $('orch'); if(o.querySelector('.dim')) o.innerHTML = ''; o.insertAdjacentHTML('beforeend', '<span class="pop">' + G.seed.em + '</span>'); }
+    setTimeout(round, 2200);
+  }
+  function add(n){ G.sc += n; $('sc').textContent = G.sc; }
+  function over(){
+    G.stage = 'end'; var sc = G.sc;
+    $('cap').innerHTML = '5 回合完成！得到 <b style="color:var(--ud)">' + sc + '</b> 分，種出 ' + G.sp + ' 株新植物。';
+    $('ph').innerHTML = ''; $('panel').innerHTML = ''; $('go').hidden = false; $('go').textContent = '▶ 再玩一次';
+    var total = B1.store.get('pollenSprouts', 0) + G.sp; B1.store.set('pollenSprouts', total);
+    say('ok', '累計發芽 ' + total + ' 株' + (total >= 5 ? '' : '，累計 5 株就能得到「果園主人」徽章！'));
+    if(total >= 5) B1.badges.add('g-pollen', '果園主人');
+    B1.sound.play('win'); B1.maker.add(Math.round(sc / 20), '授粉快遞與種子大遠征');
+    BOARD.submit('pollen', sc).then(function(isNew){ if(isNew) B1.toast('新紀錄！' + sc + ' 分'); BOARD.top('pollen', $('lb')); });
+  }
+  $('go').addEventListener('click', function(){ G = { r:0, sc:0, sp:0 }; $('sc').textContent = 0; $('sp').textContent = 0; $('orch').innerHTML = ''; $('go').hidden = true; round(); });
+  $('field').innerHTML = '<svg viewBox="0 0 600 340" role="img" aria-label="花園"><rect width="600" height="340" fill="#EAF5FB"/><rect y="300" width="600" height="40" fill="#BFE3A8"/><text x="300" y="180" font-size="26" text-anchor="middle" fill="#C56F22" font-weight="700">🐝 授粉快遞準備出發</text></svg>';
+})();
+</script>
+</body>
+</html>

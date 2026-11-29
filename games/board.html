@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生命旅程桌遊｜遊樂園｜下冊第1章 新生命的誕生</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+<script src="https://batyunching.github.io/bio/js/account.js" data-chapter="b2ch1" data-prefix="b2ch1."></script>
+<style>
+.prow{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:8px 0; border-bottom:2px dashed #EADBC0; }
+.prow b{ min-width:72px; }
+.ani{ display:flex; gap:6px; flex-wrap:wrap; }
+.ani button{ min-height:48px; border:none; border-radius:14px; background:#fff; font:700 .95rem var(--title); color:var(--ink); cursor:pointer; box-shadow:0 0 0 2px #E6D4B4, 0 4px 0 #E6D4B4; padding:4px 10px; }
+.ani button[aria-pressed="true"]{ background:var(--u); color:#fff; box-shadow:0 0 0 2px var(--ud), 0 4px 0 var(--ud); }
+.ani button:disabled{ opacity:.35; }
+.boardwrap{ display:grid; grid-template-columns:minmax(0, 1.6fr) minmax(240px, 1fr); gap:16px; align-items:start; }
+@media (max-width:860px){ .boardwrap{ grid-template-columns:1fr; } }
+.tok{ transition:transform .25s steps(2); }
+.die{ width:84px; height:84px; border-radius:18px; background:#FFFDF7; box-shadow:0 0 0 3px #E6D4B4, 0 6px 0 #E6D4B4; display:grid; place-items:center; font:700 2.6rem var(--title); color:var(--u3d); margin:0 auto; }
+.die.roll{ animation:shake .4s steps(4) 2; }
+.plist{ list-style:none; padding:0; margin:0; }
+.plist li{ display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:12px; font-weight:700; }
+.plist li.cur{ background:#E7F3FB; box-shadow:inset 0 0 0 2px var(--u3); }
+.plist li .dot{ width:18px; height:18px; border-radius:50%; flex:none; }
+.evcard{ background:#FFF4D6; border-radius:14px; padding:10px 12px; box-shadow:inset 0 0 0 3px #F7C548; margin-top:10px; }
+.qcard{ background:#EEF7FD; border-radius:14px; padding:10px 12px; box-shadow:inset 0 0 0 3px #9CC8E4; margin-top:10px; }
+.qcard .choice{ grid-template-columns:1fr; }
+</style>
+</head>
+<body data-page="games" data-root="../">
+<main class="wrap unit-3">
+  <div class="paper tape mt">
+    <div class="unit-hero" style="grid-template-columns:auto 1fr">
+      <div id="heroIc"></div>
+      <div>
+        <span class="code">遊樂園｜生命旅程桌遊（1-3 動物與人類）</span>
+        <h1>誰的棋子能長大？</h1>
+        <p style="margin:0">每位玩家選一種動物，擲骰子從「配子」一路走到「成體」。<b>?</b> 格要回答自家動物的問題，<b>!</b> 格會抽事件卡。青蛙一開始有 3 個棋子，但容易被吃掉；人和鯨只有 1 個棋子，卻有父母保護。玩完比一比，誰活下來的棋子最多？</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="paper mt" id="setup">
+    <h2 style="margin-top:0">🎲 選擇玩家</h2>
+    <div class="seg" id="numSeg"><button data-v="1" aria-pressed="true">1 人（對電腦）</button><button data-v="2">2 人</button><button data-v="3">3 人</button><button data-v="4">4 人</button></div>
+    <div id="prows" class="mt"></div>
+    <div class="btns mt"><button class="btn" id="startBtn">▶ 開始旅程</button></div>
+  </div>
+
+  <div id="game" hidden class="mt">
+    <div class="boardwrap">
+      <div class="paper"><div class="stage" id="boardSvg"></div></div>
+      <div class="paper">
+        <ul class="plist" id="plist"></ul>
+        <div class="mt" style="text-align:center"><div class="die" id="die">🎲</div><div class="btns mt" style="justify-content:center"><button class="btn" id="rollBtn">擲骰子</button></div></div>
+        <div id="panel"></div>
+        <div class="fb" id="fb" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="paper mt" id="result" hidden></div>
+  <p class="mt"><a class="btn ghost" href="index.html">◀ 回遊樂園</a></p>
+</main>
+
+<script src="../js/clay.js"></script>
+<script src="../js/clay-b1.js"></script>
+<script src="../js/common.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $ = B1.$, C = CLAY.h.C;
+  CLAY.ensureDefs();
+  $('heroIc').innerHTML = CLAY.svg('nursery', 150, { cls:'wobble' });
+
+  var ANI = {
+    frog:{ n:'青蛙', em:'🐸', pieces:3, ext:true, care:false, egg:true, col:'#6CC07A', tag:'體外受精・卵生・不照顧' },
+    hen:{ n:'雞', em:'🐔', pieces:2, ext:false, care:true, egg:true, col:'#F7C548', tag:'體內受精・卵生・會孵蛋' },
+    guppy:{ n:'孔雀魚', em:'🐠', pieces:2, ext:false, care:false, egg:false, col:'#F29A4A', tag:'體內受精・卵胎生・不照顧' },
+    whale:{ n:'鯨', em:'🐋', pieces:1, ext:false, care:true, egg:false, col:'#5AB4E5', tag:'體內受精・胎生・哺乳' },
+    human:{ n:'人', em:'👶', pieces:1, ext:false, care:true, egg:false, col:'#D9668A', tag:'體內受精・胎生・照顧多年' }
+  };
+  var Q = {
+    frog:[
+      { q:'青蛙的受精方式是？', o:['體外受精', '體內受精'], c:'1-3a-c2', m:'M17' },
+      { q:'青蛙的胚胎在發育時，養分來自？', o:['卵黃', '胎盤'], c:'1-3a-c3', m:'M18' },
+      { q:'青蛙一次產很多卵，最主要的原因是？', o:['卵在水中受精機會較低，又容易被吃掉', '青蛙的卵比較大'], c:'1-3a-c4', m:'M19' },
+      { q:'青蛙要到哪裡產卵？', o:['水中', '乾燥的沙地'], c:'1-3a-c2' }
+    ],
+    hen:[
+      { q:'雞的受精方式是？', o:['體內受精', '體外受精'], c:'1-3a-c2', m:'M17' },
+      { q:'雞是哪一種生殖方式？', o:['卵生', '胎生'], c:'1-3a-c3' },
+      { q:'雞蛋中，哪一部分是卵細胞？', o:['卵黃（含胚盤）', '整顆雞蛋'], c:'1-3a-c1' },
+      { q:'母雞孵蛋、帶小雞覓食，屬於什麼行為？', o:['育幼行為', '無性生殖'], c:'1-3a-c4' }
+    ],
+    guppy:[
+      { q:'孔雀魚的卵在母體內孵化，這種生殖方式叫做？', o:['卵胎生', '胎生'], c:'1-3a-c3', m:'M18' },
+      { q:'孔雀魚的胚胎，養分主要來自？', o:['卵黃', '胎盤'], c:'1-3a-c3', m:'M18' },
+      { q:'孔雀魚的受精方式是？', o:['體內受精', '體外受精'], c:'1-3a-c2', m:'M17' }
+    ],
+    whale:[
+      { q:'鯨住在海裡，牠的受精方式是？', o:['體內受精', '體外受精'], c:'1-3a-c2', m:'M17' },
+      { q:'鯨是哪一種生殖方式？', o:['胎生', '卵胎生'], c:'1-3a-c3', m:'M18' },
+      { q:'鯨的胎兒從哪裡獲得養分？', o:['經胎盤和臍帶由母體供應', '卵黃'], c:'1-3a-c3', m:'M18' },
+      { q:'鯨媽媽用乳汁餵養小鯨，有什麼好處？', o:['提高小鯨的存活率', '讓小鯨變成卵生'], c:'1-3a-c4' }
+    ],
+    human:[
+      { q:'人類的精子和卵通常在哪裡受精？', o:['輸卵管', '子宮'], c:'1-3a-c5', m:'M20' },
+      { q:'胚胎在哪裡著床、發育？', o:['子宮', '卵巢'], c:'1-3a-c5', m:'M20' },
+      { q:'胎兒和母體交換養分、廢物，靠的是？', o:['胎盤和臍帶', '羊水'], c:'1-3a-c5' },
+      { q:'產生精子的器官是？', o:['睪丸', '卵巢'], c:'1-3a-c5' }
+    ]
+  };
+  var EVENTS = [
+    { t:'🦅 天敵來了！', d:'沒有育幼行為的動物失去 1 個棋子；有親代保護的動物抵擋成功。', f:function(p){ return ANI[p.a].care ? { msg:'親代保護，抵擋成功！' } : { lose:1 }; } },
+    { t:'☀ 水池乾涸！', d:'體外受精的動物，卵和蝌蚪受到影響，倒退 2 格。', f:function(p){ return ANI[p.a].ext ? { move:-2 } : { msg:'體內受精，不受影響。' }; } },
+    { t:'🐟 大魚來吃卵！', d:'產在母體外、又沒有親代照顧的卵，失去 1 個棋子。', f:function(p){ var A = ANI[p.a]; return A.egg && !A.care ? { lose:1 } : { msg:A.egg ? '親鳥守著蛋，大魚吃不到！' : '寶寶在媽媽體內，很安全。' }; } },
+    { t:'🤱 親代照顧', d:'有育幼行為的動物，在親代照顧下前進 2 格。', f:function(p){ return ANI[p.a].care ? { move:2 } : { msg:'沒有親代照顧，只能靠自己。' }; } },
+    { t:'🩸 胎盤送養分', d:'胎生的動物經胎盤從母體獲得養分，前進 2 格。', f:function(p){ return p.a === 'whale' || p.a === 'human' ? { move:2 } : { msg:'不是胎生，養分靠卵黃。' }; } },
+    { t:'🌧 大雨', d:'大家都躲雨，原地休息。', f:function(){ return { msg:'原地休息一回合。' }; } }
+  ];
+  var ZONES = [['配子', '#FDE9E6'], ['受精', '#FFF4D6'], ['胚胎發育', '#E8F6EA'], ['出生或孵化', '#E7F3FB'], ['育幼', '#F1EAFB'], ['成體', '#FDEFE2']];
+  var N = 24, QS = [2, 6, 9, 13, 17, 21], ES = [4, 8, 11, 15, 19, 22];
+  function pos(i){ var r = Math.floor(i / 6), c = i % 6; if(r % 2) c = 5 - c; return [50 + c * 100, 330 - r * 96]; }
+  function drawBoard(){
+    var s = '<rect x="0" y="0" width="600" height="390" rx="18" fill="#FBF4E4"/>';
+    for(var i = 0; i < N - 1; i++){ var a = pos(i), b = pos(i + 1); s += '<line x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" stroke="#D8C2A0" stroke-width="10" stroke-linecap="round"/>'; }
+    for(var j = 0; j < N; j++){
+      var p = pos(j), z = ZONES[Math.floor(j / 4)], mark = QS.indexOf(j) >= 0 ? '?' : ES.indexOf(j) >= 0 ? '!' : '';
+      s += C('rect', { x:p[0] - 38, y:p[1] - 30, width:76, height:60, rx:12 }, z[1]);
+      s += '<text x="' + (p[0] - 30) + '" y="' + (p[1] - 16) + '" font-size="11" fill="#8A6E58">' + (j + 1) + '</text>';
+      if(j % 4 === 0) s += '<text x="' + p[0] + '" y="' + (p[1] + 24) + '" font-size="12" font-weight="700" text-anchor="middle" fill="#8A6E58">' + z[0] + '</text>';
+      if(mark) s += '<text x="' + p[0] + '" y="' + (p[1] + 8) + '" font-size="24" font-weight="700" text-anchor="middle" fill="' + (mark === '?' ? '#2F86B8' : '#C56F22') + '">' + mark + '</text>';
+      if(j === N - 1) s += '<text x="' + p[0] + '" y="' + (p[1] + 8) + '" font-size="22" text-anchor="middle">🏁</text>';
+    }
+    G.P.forEach(function(pl, k){
+      if(pl.out) return; var p = pos(pl.at), dx = (k % 2 ? 14 : -14), dy = (k < 2 ? -6 : 14);
+      s += '<g class="tok"><circle cx="' + (p[0] + dx) + '" cy="' + (p[1] + dy) + '" r="15" fill="' + ANI[pl.a].col + '" stroke="#4A3426" stroke-width="2"/><text x="' + (p[0] + dx) + '" y="' + (p[1] + dy + 6) + '" font-size="16" text-anchor="middle">' + ANI[pl.a].em + '</text></g>';
+    });
+    $('boardSvg').innerHTML = '<svg viewBox="0 0 600 390" role="img" aria-label="生命旅程桌遊棋盤">' + s + '</svg>';
+  }
+  function plist(){
+    $('plist').innerHTML = G.P.map(function(p, k){ var A = ANI[p.a];
+      return '<li class="' + (k === G.cur ? 'cur' : '') + '"><span class="dot" style="background:' + A.col + '"></span>' + (p.cpu ? '電腦' : '玩家 ' + (k + 1)) + '・' + A.em + A.n + '<span style="flex:1"></span>' + (p.out ? '旅程結束' : p.fin ? '🏁 到達' : '第 ' + (p.at + 1) + ' 格') + '　' + '●'.repeat(p.pieces) + '<span style="opacity:.3">' + '●'.repeat(A.pieces - p.pieces) + '</span></li>'; }).join('');
+  }
+
+  /* ---------- 設定 ---------- */
+  var nPlayers = 1, picks = ['frog', 'human', 'hen', 'guppy'];
+  function rows(){
+    var n = nPlayers === 1 ? 2 : nPlayers, html = '';
+    for(var k = 0; k < n; k++){
+      var cpu = nPlayers === 1 && k === 1;
+      html += '<div class="prow"><b>' + (cpu ? '電腦' : '玩家 ' + (k + 1)) + '</b><div class="ani" data-k="' + k + '">' + Object.keys(ANI).map(function(a){ return '<button type="button" data-a="' + a + '" aria-pressed="' + (picks[k] === a) + '">' + ANI[a].em + ' ' + ANI[a].n + '</button>'; }).join('') + '</div><span class="dim" style="font-size:.85rem">' + ANI[picks[k]].tag + '・' + ANI[picks[k]].pieces + ' 個棋子</span></div>';
+    }
+    $('prows').innerHTML = html;
+    $('prows').querySelectorAll('.ani button').forEach(function(b){ b.addEventListener('click', function(){
+      var k = Number(b.parentNode.getAttribute('data-k')), a = b.getAttribute('data-a'), other = picks.indexOf(a);
+      if(other >= 0 && other !== k) picks[other] = picks[k]; picks[k] = a; B1.sound.play('sel'); rows();
+    }); });
+  }
+  UNIT_SEG($('numSeg'), function(v){ nPlayers = Number(v); rows(); });
+  function UNIT_SEG(el, fn){ var bs = el.querySelectorAll('button'); bs.forEach(function(b){ b.addEventListener('click', function(){ bs.forEach(function(x){ x.setAttribute('aria-pressed', x === b); }); B1.sound.play('sel'); fn(b.getAttribute('data-v')); }); }); fn('1'); }
+
+  /* ---------- 遊戲 ---------- */
+  var G = null;
+  $('startBtn').addEventListener('click', function(){
+    var n = nPlayers === 1 ? 2 : nPlayers;
+    G = { P:[], cur:0, busy:false, qi:{} };
+    for(var k = 0; k < n; k++) G.P.push({ a:picks[k], at:0, pieces:ANI[picks[k]].pieces, cpu:nPlayers === 1 && k === 1, fin:false, out:false });
+    $('setup').hidden = true; $('game').hidden = false; $('result').hidden = true; $('panel').innerHTML = ''; $('fb').textContent = '';
+    drawBoard(); plist(); turnStart();
+  });
+  function cur(){ return G.P[G.cur]; }
+  function turnStart(){
+    plist(); var p = cur();
+    $('fb').className = 'fb'; $('fb').textContent = (p.cpu ? '電腦' : '玩家 ' + (G.cur + 1)) + '（' + ANI[p.a].n + '）的回合';
+    $('rollBtn').disabled = false;
+    if(p.cpu){ $('rollBtn').disabled = true; setTimeout(roll, 900); }
+  }
+  function roll(){
+    if(G.busy) return; G.busy = true; $('rollBtn').disabled = true; $('panel').innerHTML = '';
+    var d = 1 + Math.floor(Math.random() * 6), el = $('die'), faces = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+    el.classList.remove('roll'); void el.offsetWidth; el.classList.add('roll'); B1.sound.play('sel');
+    var spin = 0, t = setInterval(function(){ el.textContent = faces[Math.floor(Math.random() * 6)]; if(++spin > 6){ clearInterval(t); el.textContent = faces[d - 1]; walk(d); } }, 90);
+  }
+  $('rollBtn').addEventListener('click', roll);
+  function walk(steps, then){
+    var p = cur(), dir = steps > 0 ? 1 : -1, left = Math.abs(steps);
+    var t = setInterval(function(){
+      if(left-- <= 0 || (dir > 0 && p.at >= N - 1) || (dir < 0 && p.at <= 0)){ clearInterval(t); if(then) then(); else land(); return; }
+      p.at += dir; drawBoard(); B1.sound.play('pop');
+    }, 260);
+  }
+  function land(){
+    var p = cur(); plist();
+    if(p.at >= N - 1){ p.fin = true; B1.sound.play('win'); $('fb').className = 'fb ok'; $('fb').textContent = '🏁 ' + ANI[p.a].n + '長成成體了！帶著 ' + p.pieces + ' 個棋子到達終點。'; return endTurn(1400); }
+    if(QS.indexOf(p.at) >= 0) return question();
+    if(ES.indexOf(p.at) >= 0) return event();
+    endTurn(500);
+  }
+  function question(){
+    var p = cur(), list = Q[p.a], i = G.qi[p.a] = ((G.qi[p.a] == null ? Math.floor(Math.random() * list.length) : G.qi[p.a] + 1)) % list.length, q = list[i], order = B1.shuffle([0, 1]);
+    $('panel').innerHTML = '<div class="qcard"><b>？ ' + ANI[p.a].em + ' ' + q.q + '</b><div class="choice">' + order.map(function(k){ return '<button type="button" data-k="' + k + '">' + q.o[k] + '</button>'; }).join('') + '</div></div>';
+    function answer(k){
+      var ok = k === 0, btns = $('panel').querySelectorAll('[data-k]');
+      btns.forEach(function(x){ x.disabled = true; if(x.getAttribute('data-k') === '0') x.classList.add('ok'); else if(Number(x.getAttribute('data-k')) === k) x.classList.add('ng'); });
+      B1.sound.play(ok ? 'ok' : 'ng');
+      if(!p.cpu) B1.record(q.c, ok, ok ? '' : (q.m || ''), 'game-board-' + p.a + i, 'game');
+      $('fb').className = 'fb ' + (ok ? 'ok' : 'ng'); $('fb').textContent = ok ? '○ 答對了，前進 1 格！' : '✕ 答錯了，倒退 2 格。';
+      setTimeout(function(){ walk(ok ? 1 : -2, function(){ if(cur().at >= N - 1) land(); else endTurn(300); }); }, 900);
+    }
+    if(p.cpu) setTimeout(function(){ answer(Math.random() < .75 ? 0 : 1); }, 1200);
+    else $('panel').querySelectorAll('[data-k]').forEach(function(b){ b.addEventListener('click', function(){ answer(Number(b.getAttribute('data-k'))); }); });
+  }
+  function event(){
+    var p = cur(), e = EVENTS[Math.floor(Math.random() * EVENTS.length)], r = e.f(p);
+    $('panel').innerHTML = '<div class="evcard"><b>' + e.t + '</b><br>' + e.d + '<br><b>→ ' + ANI[p.a].em + ' ' + (r.lose ? '失去 1 個棋子！' : r.move > 0 ? '前進 ' + r.move + ' 格！' : r.move < 0 ? '倒退 ' + (-r.move) + ' 格！' : r.msg) + '</b></div>';
+    B1.sound.play(r.lose || r.move < 0 ? 'ng' : 'paper');
+    setTimeout(function(){
+      if(r.lose){ p.pieces -= r.lose; if(p.pieces <= 0){ p.pieces = 0; p.out = true; $('fb').className = 'fb ng'; $('fb').textContent = ANI[p.a].n + '的棋子全部被吃掉了，旅程結束。'; } drawBoard(); plist(); return endTurn(1200); }
+      if(r.move) return walk(r.move, function(){ if(cur().at >= N - 1) land(); else endTurn(300); });
+      endTurn(600);
+    }, 1400);
+  }
+  function endTurn(ms){
+    setTimeout(function(){
+      G.busy = false; plist();
+      if(G.P.every(function(p){ return p.fin || p.out; })) return finish();
+      do { G.cur = (G.cur + 1) % G.P.length; } while(cur().fin || cur().out);
+      turnStart();
+    }, ms);
+  }
+  function finish(){
+    $('rollBtn').disabled = true;
+    var rows = G.P.map(function(p, k){ var A = ANI[p.a]; return '<tr><td>' + (p.cpu ? '電腦' : '玩家 ' + (k + 1)) + '</td><td>' + A.em + ' ' + A.n + '</td><td>' + A.pieces + '</td><td><b>' + p.pieces + '</b></td><td>' + Math.round(p.pieces / A.pieces * 100) + '%</td></tr>'; }).join('');
+    $('result').hidden = false;
+    $('result').innerHTML = '<h2 style="margin-top:0">🏁 旅程結束！比一比存活下來的棋子</h2><table class="tbl"><thead><tr><th>玩家</th><th>動物</th><th>出發棋子</th><th>存活棋子</th><th>存活率</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<div class="keybox">🧶 想一想：不照顧子代的動物，一開始棋子多，但容易被吃掉；有育幼行為的動物，棋子少卻比較容易活下來。這就是<b>產卵數</b>和<b>育幼行為</b>兩種不同的生殖策略。</div><div class="btns mt"><button class="btn" id="againBtn">▶ 再玩一次</button></div>';
+    B1.sound.play('win');
+    if(G.P.some(function(p){ return !p.cpu && p.fin && p.pieces > 0; })){ B1.badges.add('g-board', '生命旅人'); B1.maker.add(10, '生命旅程桌遊'); }
+    $('againBtn').addEventListener('click', function(){ $('setup').hidden = false; $('game').hidden = true; $('result').hidden = true; });
+    $('result').scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+})();
+</script>
+</body>
+</html>

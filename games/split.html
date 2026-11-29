@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>剪紙分身術｜遊樂園｜下冊第1章 新生命的誕生</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+<script src="https://batyunching.github.io/bio/js/account.js" data-chapter="b2ch1" data-prefix="b2ch1."></script>
+<style>
+.steps{ display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px; margin-top:12px; }
+.steps button{ min-height:56px; border:none; border-radius:16px; background:#fff; font:700 1rem var(--title); color:var(--ink); cursor:pointer; box-shadow:0 0 0 2px #E6D4B4, 0 5px 0 #E6D4B4; padding:6px 10px; }
+.steps button:disabled{ opacity:.4; cursor:default; }
+.steps button.ng{ animation:shake .3s steps(3); background:#FBE3E0; }
+.film{ display:flex; gap:8px; overflow-x:auto; padding:6px 2px 10px; }
+.film .fr{ flex:none; width:120px; background:#2B1D14; padding:6px 6px 16px; border-radius:6px; position:relative; }
+.film .fr svg{ display:block; background:#FFFDF7; border-radius:3px; }
+.film .fr.bad::after{ content:'拍壞了'; position:absolute; left:0; right:0; bottom:1px; text-align:center; color:#F7C548; font-size:.7rem; font-weight:700; }
+.modebadge{ display:inline-block; padding:2px 12px; border-radius:999px; color:#fff; font-weight:700; font-size:.85rem; }
+.titlein{ font:700 1.1rem var(--title); min-height:48px; border-radius:12px; border:3px solid #E6D4B4; padding:4px 12px; width:min(100%, 360px); }
+.movie{ max-width:620px; margin:0 auto; background:#2B1D14; padding:12px 12px 30px; border-radius:12px; position:relative; }
+.movie svg{ display:block; background:#FFFDF7; border-radius:6px; }
+.movie .ttl{ position:absolute; left:0; right:0; bottom:6px; text-align:center; color:#F7C548; font:700 .95rem var(--title); }
+</style>
+</head>
+<body data-page="games" data-root="../">
+<main class="wrap unit-1">
+  <div class="paper tape mt">
+    <div class="unit-hero" style="grid-template-columns:auto 1fr 260px">
+      <div id="heroIc"></div>
+      <div>
+        <span class="code">遊樂園｜剪紙分身術（1-1）</span>
+        <h1>拍一支細胞分裂短片</h1>
+        <p style="margin:0">共 5 關，染色體從 2 條增加到 8 條。照正確順序按下步驟，每按一步就拍一格定格照；順序錯了，照片就會「拍壞」。最後回答子細胞有幾條染色體。100 分以上得「分身大師」徽章！</p>
+      </div>
+      <div><h3 style="margin:0">班級排行榜</h3><ol class="board" id="lb"></ol></div>
+    </div>
+  </div>
+  <div class="paper mt" id="playBox">
+    <div class="game-top"><span>分數 <span class="big" id="sc">0</span></span><span id="lv">第 1 關</span><span id="mode"></span><span style="flex:1"></span><span id="tm"></span></div>
+    <div class="cellstage mt" id="stage"></div>
+    <p class="cap" id="cap">按「開始」進入工坊</p>
+    <div class="steps" id="steps"></div>
+    <div id="askBox" class="mt"></div>
+    <div class="fb" id="fb" aria-live="polite" style="text-align:center"></div>
+    <h3 class="mt" style="margin-bottom:4px">🎞 底片</h3>
+    <div class="film" id="film"><span class="dim">拍下的定格照會出現在這裡</span></div>
+    <div class="btns mt" style="justify-content:center"><button class="btn" id="go">▶ 開始</button><button class="btn" id="nextLv" hidden>下一關 ▶</button></div>
+  </div>
+  <div class="paper mt" id="endBox" hidden>
+    <h2 style="margin-top:0">🎬 我的分裂短片</h2>
+    <p id="endMsg"></p>
+    <label for="ttl" style="font-weight:700">幫短片取個片名：</label><br>
+    <input class="titlein" id="ttl" maxlength="16" value="我的剪紙分身術">
+    <div class="btns mt"><button class="btn" id="playMovie">▶ 播放短片</button><button class="btn ghost" id="again">再玩一次</button></div>
+    <div class="movie mt" id="movie" hidden><div id="movieStage"></div><div class="ttl" id="movieTtl"></div></div>
+  </div>
+  <p class="mt"><a class="btn ghost" href="index.html">◀ 回遊樂園</a></p>
+</main>
+
+<script src="../js/clay.js"></script>
+<script src="../js/clay-b1.js"></script>
+<script src="../js/common.js"></script>
+<script src="../js/board.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $ = B1.$;
+  CLAY.ensureDefs();
+  $('heroIc').innerHTML = CLAY.svg('workshop', 150, { cls:'wobble' });
+  BOARD.top('split', $('lb'));
+
+  /* ---------- 黏土條染色體 ---------- */
+  var COL = ['#E86A5C', '#5AB4E5', '#6CC07A', '#A07CD6'], LEN = [44, 34, 26, 20];
+  function bar(x, y, len, col){ return '<rect x="' + (x - 4.5) + '" y="' + (y - len / 2) + '" width="9" height="' + len + '" rx="4.5" fill="' + col + '" stroke="#4A3426" stroke-opacity=".3" filter="url(#cl-tex)"/>'; }
+  function one(x, y, p, sc){ sc = sc || 1; return bar(x, y, LEN[p] * sc, COL[p]); }
+  function two(x, y, p, sc){ sc = sc || 1; var l = LEN[p] * sc; return bar(x - 5 * sc, y, l, COL[p]) + bar(x + 5 * sc, y, l, COL[p]) + '<circle cx="' + x + '" cy="' + y + '" r="' + (4 * sc) + '" fill="' + COL[p] + '" stroke="#4A3426" stroke-opacity=".35"/>'; }
+  function cellE(cx, cy, rx, ry){ return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="#FFF4D6" stroke="#E8A33A" stroke-width="4" filter="url(#cl-tex)"/>'; }
+  /* 每條染色體：{p:第幾對, k:0/1 對中的哪一條} */
+  function chromList(pairs){ var l = []; for(var p = 0; p < pairs; p++){ l.push({ p:p, k:0 }); l.push({ p:p, k:1 }); } return l; }
+  function scatter(list, cx, cy, w, h, f, sc){
+    var n = list.length, cols = Math.ceil(Math.sqrt(n * 1.6)), rows = Math.ceil(n / cols), s = '';
+    list.forEach(function(c, i){ var x = cx - w / 2 + (i % cols + .5) * w / cols, y = cy - h / 2 + (Math.floor(i / cols) + .5) * h / rows; s += f(x + (i % 2 ? 4 : -4), y, c.p, sc); });
+    return s;
+  }
+  function column(list, x, cy, gap, f, sc){ var s = '', top = cy - (list.length - 1) * gap / 2; list.forEach(function(c, i){ s += f(x, top + i * gap, c.p, sc); }); return s; }
+  function draw(mode, pairs, st){
+    var L = chromList(pairs), n = L.length, s = '', gap = Math.min(30, 170 / n), sc = n > 6 ? .8 : 1;
+    if(mode === 'mito'){
+      if(st === 0) s = cellE(240, 120, 150, 96) + scatter(L, 240, 120, 180, 120, one, sc);
+      else if(st === 1) s = cellE(240, 120, 150, 96) + scatter(L, 240, 120, 200, 130, two, sc);
+      else if(st === 2) s = cellE(240, 120, 150, 100) + '<line x1="240" y1="20" x2="240" y2="220" stroke="#8A6E58" stroke-dasharray="6 6"/>' + column(L, 240, 120, gap, two, sc);
+      else if(st === 3) s = cellE(240, 120, 215, 92) + column(L, 110, 120, gap, one, sc) + column(L, 370, 120, gap, one, sc);
+      else s = cellE(122, 120, 106, 92) + cellE(358, 120, 106, 92) + scatter(L, 122, 120, 120, 120, one, sc) + scatter(L, 358, 120, 120, 120, one, sc);
+    } else {
+      var A = L.filter(function(c){ return c.k === 0; }), B = L.filter(function(c){ return c.k === 1; }), g2 = Math.min(40, 180 / pairs);
+      if(st === 0) s = cellE(240, 120, 150, 96) + scatter(L, 240, 120, 180, 120, one, sc);
+      else if(st === 1) s = cellE(240, 120, 150, 96) + scatter(L, 240, 120, 200, 130, two, sc);
+      else if(st === 2) s = cellE(240, 120, 150, 100) + '<line x1="240" y1="20" x2="240" y2="220" stroke="#8A6E58" stroke-dasharray="6 6"/>' + column(A, 222, 120, g2, two, sc) + column(B, 258, 120, g2, two, sc);
+      else if(st === 3) s = cellE(240, 120, 215, 92) + column(A, 110, 120, g2, two, sc) + column(B, 370, 120, g2, two, sc);
+      else if(st === 4) s = cellE(122, 120, 106, 92) + cellE(358, 120, 106, 92) + column(A, 122, 120, g2, two, sc) + column(B, 358, 120, g2, two, sc);
+      else if(st === 5) s = cellE(122, 120, 112, 86) + cellE(358, 120, 112, 86) + column(A, 62, 120, g2, one, sc) + column(A, 182, 120, g2, one, sc) + column(B, 298, 120, g2, one, sc) + column(B, 418, 120, g2, one, sc);
+      else s = [62, 180, 300, 418].map(function(x, i){ return cellE(x, 120, 56, 96) + column(i < 2 ? A : B, x, 120, Math.min(g2, 150 / pairs), one, sc * .75); }).join('');
+    }
+    return s;
+  }
+  function svg(inner, w){ return '<svg viewBox="0 0 480 240"' + (w ? ' width="' + w + '"' : '') + ' role="img" aria-label="細胞分裂定格照">' + inner + '</svg>'; }
+  function broken(inner){ return inner + '<g opacity=".85"><line x1="60" y1="30" x2="420" y2="210" stroke="#D9534A" stroke-width="10" stroke-linecap="round"/><line x1="420" y1="30" x2="60" y2="210" stroke="#D9534A" stroke-width="10" stroke-linecap="round"/></g>'; }
+
+  /* ---------- 步驟與關卡 ---------- */
+  var STEPS = {
+    mito:[ { k:'dup', t:'複製染色體' }, { k:'line', t:'排到細胞中央' }, { k:'pull', t:'複製的兩份拉向兩端' }, { k:'cut', t:'剪開細胞質' } ],
+    meio:[ { k:'dup', t:'複製染色體' }, { k:'pair', t:'成對的染色體配對、排在中央' }, { k:'sep1', t:'成對的染色體分開' }, { k:'cut1', t:'第一次剪開' }, { k:'sep2', t:'複製的兩份分開' }, { k:'cut2', t:'第二次剪開' } ]
+  };
+  var HINT = {
+    mito:{ cut:'還沒拉開就剪，子細胞的染色體會不一樣多！', pull:'要先排好隊，才能整齊地拉向兩端。', line:'先複製，每個子細胞才拿得到一整套。', dup:'' },
+    meio:{ cut1:'還沒把成對的分開就剪，生殖細胞會拿錯染色體！', cut2:'複製的兩份還沒分開喔。', sep2:'第一次分裂是「成對的」分開，不是複製的兩份。', sep1:'成對的染色體要先配對排好。', pair:'先複製染色體。', dup:'' }
+  };
+  var LV = [ { mode:'mito', pairs:1 }, { mode:'mito', pairs:2 }, { mode:'meio', pairs:2 }, { mode:'mito', pairs:3 }, { mode:'meio', pairs:4 } ];
+  var G = null, frames = [];
+  function start(){
+    G = { lv:0, sc:0 }; frames = []; $('endBox').hidden = true; $('go').hidden = true; $('film').innerHTML = ''; level();
+  }
+  function level(){
+    var L = LV[G.lv]; G.st = 0; G.miss = 0; G.t0 = Date.now();
+    $('lv').textContent = '第 ' + (G.lv + 1) + ' / 5 關';
+    $('mode').innerHTML = '<span class="modebadge" style="background:' + (L.mode === 'mito' ? '#C9961C' : '#7652AE') + '">' + (L.mode === 'mito' ? '細胞分裂' : '減數分裂') + '・' + (L.pairs * 2) + ' 條染色體</span>';
+    $('askBox').innerHTML = ''; $('fb').textContent = ''; $('nextLv').hidden = true;
+    $('stage').innerHTML = svg(draw(L.mode, L.pairs, 0));
+    $('cap').innerHTML = (L.mode === 'mito' ? '把這個細胞變成 <b>2 個一模一樣</b>的子細胞' : '把這個細胞變成 <b>4 個生殖細胞</b>（染色體減半）') + '<small>按下一個正確的步驟</small>';
+    var list = STEPS[L.mode];
+    $('steps').innerHTML = B1.shuffle(list.slice()).map(function(s){ return '<button type="button" data-k="' + s.k + '">' + s.t + '</button>'; }).join('');
+    $('steps').querySelectorAll('button').forEach(function(b){ b.addEventListener('click', function(){ pick(b); }); });
+    shot(false);
+  }
+  function shot(bad){
+    var L = LV[G.lv], inner = draw(L.mode, L.pairs, G.st); if(bad) inner = broken(inner);
+    frames.push({ s:inner, bad:bad });
+    var fr = document.createElement('div'); fr.className = 'fr' + (bad ? ' bad' : ''); fr.innerHTML = svg(inner, 108);
+    $('film').appendChild(fr); $('film').scrollLeft = $('film').scrollWidth;
+  }
+  function pick(b){
+    var L = LV[G.lv], want = STEPS[L.mode][G.st], k = b.getAttribute('data-k');
+    if(k === want.k){
+      G.st++; b.disabled = true; B1.sound.play('paper');
+      $('stage').innerHTML = svg(draw(L.mode, L.pairs, G.st)); shot(false);
+      $('fb').className = 'fb ok'; $('fb').textContent = '○ ' + want.t + '！';
+      if(G.st === STEPS[L.mode].length) ask();
+    } else {
+      G.miss++; b.classList.remove('ng'); void b.offsetWidth; b.classList.add('ng'); B1.sound.play('ng');
+      shot(true);
+      $('fb').className = 'fb ng'; $('fb').textContent = '✕ 這格拍壞了！' + (HINT[L.mode][k] || '想想下一步應該做什麼。');
+      B1.record(L.mode === 'mito' ? '1-1-c3' : '1-1-c5', false, L.mode === 'mito' ? 'M4' : 'M8', 'game-split-step', 'game');
+    }
+  }
+  function numAsk(el, q, ans, opts, cb){
+    el.insertAdjacentHTML('beforeend', '<p style="font-weight:700;margin:.6em 0 .2em;text-align:center">' + q + '</p><div class="numpick" style="justify-content:center"></div>');
+    var box = el.lastElementChild, done = false;
+    box.innerHTML = opts.map(function(n){ return '<button type="button" data-n="' + n + '">' + n + '</button>'; }).join('');
+    box.querySelectorAll('button').forEach(function(b){ b.addEventListener('click', function(){
+      if(done) return; done = true; var ok = Number(b.getAttribute('data-n')) === ans;
+      b.classList.add(ok ? 'ok' : 'ng'); if(!ok) box.querySelector('[data-n="' + ans + '"]').classList.add('ok'); B1.sound.play(ok ? 'ok' : 'ng'); cb(ok);
+    }); });
+  }
+  function ask(){
+    var L = LV[G.lv], n = L.pairs * 2, ans = L.mode === 'mito' ? n : n / 2, opts = B1.shuffle([n / 2, n, n * 2].filter(function(v, i, a){ return a.indexOf(v) === i; }));
+    $('steps').innerHTML = '';
+    var last = G.lv === LV.length - 1, pending = last ? 3 : 1, got = 0;
+    function fin(ok, concept, myth){
+      if(ok) got++; B1.record(concept, ok, ok ? '' : myth, 'game-split-num', 'game');
+      if(--pending) return;
+      var secs = (Date.now() - G.t0) / 1000, base = Math.max(0, 20 - G.miss * 5), bonus = Math.max(0, 10 - Math.floor(secs / 4)), pts = base + got * 10 + bonus;
+      G.sc += pts; $('sc').textContent = G.sc;
+      $('fb').className = 'fb ' + (G.miss ? '' : 'ok'); $('fb').textContent = '本關 +' + pts + ' 分（步驟 ' + base + '、答題 ' + got * 10 + '、速度 ' + bonus + '）';
+      if(last) setTimeout(end, 1400); else $('nextLv').hidden = false;
+    }
+    numAsk($('askBox'), '每個' + (L.mode === 'mito' ? '子細胞' : '生殖細胞') + '有幾條染色體？', ans, opts, function(ok){ fin(ok, L.mode === 'mito' ? '1-1-c3' : '1-1-c5', L.mode === 'mito' ? 'M4' : 'M8'); });
+    if(last){
+      numAsk($('askBox'), '加分題：人的皮膚細胞有 46 條染色體，細胞分裂後，每個子細胞有幾條？', 46, [23, 46, 92], function(ok){ fin(ok, '1-1-c3', 'M4'); });
+      numAsk($('askBox'), '加分題：人的精子有幾條染色體？', 23, [23, 46, 92], function(ok){ fin(ok, '1-1-c5', 'M7'); });
+    }
+  }
+  $('nextLv').addEventListener('click', function(){ G.lv++; level(); });
+  function end(){
+    var sc = G.sc, bad = frames.filter(function(f){ return f.bad; }).length;
+    $('endBox').hidden = false; $('go').hidden = false; $('go').textContent = '▶ 再玩一次'; $('nextLv').hidden = true;
+    $('endMsg').innerHTML = '總分 <b style="font-size:1.4rem;color:var(--ud)">' + sc + '</b> 分。底片共 ' + frames.length + ' 格' + (bad ? '，其中 ' + bad + ' 格拍壞了（短片裡會看到！）' : '，一格都沒有拍壞，太厲害了！');
+    B1.sound.play('win'); B1.maker.add(Math.round(sc / 20), '剪紙分身術');
+    if(sc >= 100) B1.badges.add('g-split', '分身大師');
+    BOARD.submit('split', sc).then(function(isNew){ if(isNew) B1.toast('新紀錄！' + sc + ' 分'); BOARD.top('split', $('lb')); });
+    $('endBox').scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+  var movieT = null;
+  $('playMovie').addEventListener('click', function(){
+    clearInterval(movieT); var i = 0; $('movie').hidden = false; $('movieTtl').textContent = '《' + ($('ttl').value.trim() || '我的剪紙分身術') + '》';
+    function show(){ var f = frames[i]; $('movieStage').innerHTML = svg(f.s); if(f.bad) B1.sound.play('ng'); else B1.sound.play('paper'); i++; if(i >= frames.length){ clearInterval(movieT); setTimeout(function(){ $('movieTtl').textContent += '　—— 完 ——'; }, 600); } }
+    show(); movieT = setInterval(show, 650);
+  });
+  $('again').addEventListener('click', start);
+  $('go').addEventListener('click', start);
+  $('stage').innerHTML = svg(draw('mito', 2, 0));
+})();
+</script>
+</body>
+</html>

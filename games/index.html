@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>遊樂園｜5 款複習遊戲｜下冊第1章 新生命的誕生</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+<script src="https://batyunching.github.io/bio/js/account.js" data-chapter="b2ch1" data-prefix="b2ch1."></script>
+<style>
+.gcards{ display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:18px; }
+.gcard{ display:block; text-decoration:none; color:var(--ink); background:#fff; border-radius:18px; padding:14px; box-shadow:var(--shadow); text-align:center; transition:transform .12s steps(2); }
+.gcard:hover{ transform:translateY(-4px) rotate(-1deg); }
+.gcard h2{ margin:.2em 0; font-size:1.2rem; } .gcard p{ font-size:.9rem; margin:.2em 0; }
+.gcard .tg{ display:inline-block; background:var(--c); color:#fff; font-weight:700; font-size:.75rem; padding:2px 10px; border-radius:999px; }
+.grid3{ display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
+@media (max-width:860px){ .grid3{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body data-page="games" data-root="../">
+<main class="wrap unit-5">
+  <div class="paper tape mt">
+    <div class="unit-hero" style="grid-template-columns:auto 1fr">
+      <div id="heroIc"></div>
+      <div>
+        <span class="code">遊樂園｜5 款複習遊戲</span>
+        <h1>玩著玩著就學會了</h1>
+        <p style="margin:0">新生命賓果要在課堂上和老師一起玩；其他四款隨時都能玩。剪紙分身術、溫室繁殖輸送帶、授粉快遞有<b>班級排行榜</b>！每款遊戲的答題都會記進錯題分析。</p>
+      </div>
+    </div>
+  </div>
+  <div class="gcards mt" id="gcards"></div>
+  <div class="grid3 mt" style="margin-top:24px">
+    <div class="paper"><h3>✂ 剪紙分身術 排行榜</h3><ol class="board" id="lbSplit"></ol></div>
+    <div class="paper"><h3>🪴 溫室繁殖輸送帶 排行榜</h3><ol class="board" id="lbBelt"></ol></div>
+    <div class="paper"><h3>🐝 授粉快遞 排行榜</h3><ol class="board" id="lbPollen"></ol></div>
+  </div>
+  <div class="paper mt"><h3>🏅 徽章牆</h3><div class="badges" id="badgeWall"></div></div>
+</main>
+
+<script src="../js/clay.js"></script>
+<script src="../js/clay-b1.js"></script>
+<script src="../js/common.js"></script>
+<script src="../js/board.js"></script>
+<script>
+(function(){
+  'use strict';
+  var $ = B1.$;
+  CLAY.ensureDefs();
+  $('heroIc').innerHTML = CLAY.svg('park', 150, { cls:'wobble' });
+  var G = [
+    { href:'split.html', n:'剪紙分身術', ic:'workshop', c:'#C9961C', tg:'1-1・5 關・排行榜', d:'照順序複製、排列、拉開、剪開，拍出自己的細胞分裂短片！', best:'split' },
+    { href:'belt.html', n:'溫室繁殖輸送帶', ic:'greenhouse', c:'#3F9A55', tg:'1-2・3 條命・排行榜', d:'輸送帶送來各種生物，快把它放進正確的生殖方式花盆！', best:'belt' },
+    { href:'board.html', n:'生命旅程桌遊', ic:'nursery', c:'#2F86B8', tg:'1-3 動物・1～4 人', d:'選一種動物擲骰子，從配子一路走到成體，誰的棋子活下來最多？' },
+    { href:'pollen.html', n:'授粉快遞與種子大遠征', ic:'orchard', c:'#C56F22', tg:'1-3 植物・排行榜', d:'帶蜜蜂送花粉，再把種子彈射到遠方發芽！', best:'pollen' },
+    { href:'bingo.html', n:'新生命賓果', ic:'hatch', c:'#D9668A', tg:'課堂即時連線', d:'老師大螢幕出題，學生平板圈關鍵詞，連成一線喊 BINGO！' }
+  ];
+  $('gcards').innerHTML = G.map(function(g){ var extra = g.best ? '我的最高分：' + BOARD.best(g.best) : '';
+    return '<a class="gcard" href="' + g.href + '" style="--c:' + g.c + '">' + CLAY.svg(g.ic, 130, { cls:'wobble' }) + '<br><span class="tg">' + g.tg + '</span><h2>' + g.n + '</h2><p>' + g.d + '</p>' + (extra ? '<p><b>' + extra + '</b></p>' : '') + '</a>'; }).join('');
+  BOARD.top('split', $('lbSplit')); BOARD.top('belt', $('lbBelt')); BOARD.top('pollen', $('lbPollen'));
+  $('badgeWall').innerHTML = B1.BADGE_LIST.map(function(b){ var on = B1.badges.has(b.id); return '<div class="bd' + (on ? '' : ' off') + '" title="' + b.how + '">' + CLAY.svg('badge', 60, { color:b.color, text:b.text }) + b.name + '</div>'; }).join('');
+})();
+</script>
+</body>
+</html>
